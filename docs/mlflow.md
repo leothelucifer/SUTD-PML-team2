@@ -55,6 +55,20 @@ validation metrics of the selected bundle).
 The signature is enforced by MLflow's own `pyfunc` loader: send `ICULOS` as whole hours (an integer column) and the
 measurements as `float64` columns (`frame[columns].astype(float)`). The scoring API does not use the pyfunc loader.
 
+## Check a server after a run
+
+`scripts/mlflow_check.py` reads a running MLflow server and reports PASS, WARN or FAIL for what the pipeline should have logged:
+the experiments, the latest tuning run (finished, one child run per trial, one winner per model, trial table, resource peaks),
+the training resources run (CPU and memory), the selection run (candidates, one selected, tables, no test metrics), the frozen
+evaluation (both test splits scored), the model registry (hash, description, aliases, signature), the step traces, and that no
+stay-level file or model sits in MLflow. It changes nothing. WARN means "not there yet" (for example the evaluation exists only
+after an approval); FAIL means something that should hold does not.
+
+```bash
+export SEPSIS_MLFLOW_HOSTS=<the server's address>
+python scripts/mlflow_check.py --uri http://<address>:5000
+```
+
 ## Registry
 
 ```bash
