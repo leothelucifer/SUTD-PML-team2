@@ -2,7 +2,7 @@
 
 | File | What it is |
 |---|---|
-| `sepsis-early-warning.pptx` | Final presentation, 22 slides, 16:9, with speaker notes. Each slide is a full-slide image rendered from the source below. |
+| `sepsis-early-warning.pptx` | Final presentation, 24 slides, 16:9, with speaker notes. Each slide is a full-slide image rendered from the source below. |
 | `source/deck.json`, `source/slides/*.html` | Editable slide source (one HTML file per slide, in order given by `deck.json`). |
 | `assets/` | Images used by the slides: AWS Architecture Icons and three aggregate figures from the hospital comparison (PR #48). `blob-map.json` maps the asset ids in the slide HTML to these files. |
 | `tools/render_slides.js`, `tools/build_pptx.py` | Rebuild the PowerPoint from the source. |
