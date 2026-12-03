@@ -2,7 +2,7 @@
   "python": "3.12.16",
   "platform": "Linux-6.1.190-x86_64-with-glibc2.41",
   "machine": "x86_64",
-  "cpu_count": 8,
+  "cpu_count": 4,
   "packages": {
     "numpy": "2.5.4",
     "pandas": "3.1.1",
