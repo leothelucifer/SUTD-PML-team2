@@ -1,0 +1,2927 @@
+{
+  "stays": {
+    "stable_12h": {
+      "patient_id": "demo-stable-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 77.3,
+          "O2Sat": 97.7,
+          "Temp": 36.8,
+          "SBP": 121.4,
+          "MAP": 83.2,
+          "DBP": 61.5,
+          "Resp": 14.1,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 78.2,
+          "O2Sat": 97.5,
+          "Temp": 36.8,
+          "SBP": 121.2,
+          "MAP": 81.3,
+          "DBP": 61.6,
+          "Resp": 15.7,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 76.9,
+          "O2Sat": 97.7,
+          "Temp": 36.8,
+          "SBP": 126.3,
+          "MAP": 83.1,
+          "DBP": 61.4,
+          "Resp": 16.0,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 4,
+          "HR": 76.7,
+          "O2Sat": 98.4,
+          "Temp": 36.8,
+          "SBP": 121.3,
+          "MAP": 81.2,
+          "DBP": 61.0,
+          "Resp": 15.6,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 77.5,
+          "O2Sat": 98.1,
+          "Temp": 36.9,
+          "SBP": 122.5,
+          "MAP": 82.8,
+          "DBP": 59.9,
+          "Resp": 14.1,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 77.7,
+          "O2Sat": 98.2,
+          "Temp": 36.8,
+          "SBP": 122.0,
+          "MAP": 82.8,
+          "DBP": 61.4,
+          "Resp": 14.6,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 80.3,
+          "O2Sat": 98.2,
+          "Temp": 36.8,
+          "SBP": 123.4,
+          "MAP": 82.4,
+          "DBP": 63.0,
+          "Resp": 15.5,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 78.4,
+          "O2Sat": 98.5,
+          "Temp": 36.8,
+          "SBP": 122.2,
+          "MAP": 83.3,
+          "DBP": 60.0,
+          "Resp": 15.0,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 77.6,
+          "O2Sat": 98.2,
+          "Temp": 36.9,
+          "SBP": 123.0,
+          "MAP": 83.6,
+          "DBP": 60.5,
+          "Resp": 15.4,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 10,
+          "HR": 80.0,
+          "O2Sat": 98.1,
+          "Temp": 36.9,
+          "SBP": 124.4,
+          "MAP": 83.8,
+          "DBP": 61.1,
+          "Resp": 15.3,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 11,
+          "HR": 78.1,
+          "O2Sat": 98.2,
+          "Temp": 36.9,
+          "SBP": 125.1,
+          "MAP": 83.1,
+          "DBP": 60.2,
+          "Resp": 14.8,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 12,
+          "HR": 80.7,
+          "O2Sat": 97.5,
+          "Temp": 36.9,
+          "SBP": 120.0,
+          "MAP": 80.2,
+          "DBP": 59.2,
+          "Resp": 15.5,
+          "Age": 64,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "stable_24h": {
+      "patient_id": "demo-stable-02",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 70.5,
+          "O2Sat": 97.7,
+          "Temp": 36.7,
+          "SBP": 132.2,
+          "MAP": 85.4,
+          "DBP": 64.8,
+          "Resp": 14.1,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 73.7,
+          "O2Sat": 98.3,
+          "Temp": 36.8,
+          "SBP": 128.6,
+          "MAP": 86.7,
+          "DBP": 64.4,
+          "Resp": 14.8,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 74.2,
+          "O2Sat": 97.7,
+          "Temp": 36.6,
+          "SBP": 128.2,
+          "MAP": 85.9,
+          "DBP": 64.9,
+          "Resp": 14.3,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 4,
+          "HR": 71.6,
+          "O2Sat": 97.5,
+          "Temp": 36.7,
+          "SBP": 129.0,
+          "MAP": 87.2,
+          "DBP": 66.7,
+          "Resp": 14.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 72.8,
+          "O2Sat": 98.1,
+          "Temp": 36.8,
+          "SBP": 127.0,
+          "MAP": 88.5,
+          "DBP": 65.9,
+          "Resp": 14.9,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 74.1,
+          "O2Sat": 97.9,
+          "Temp": 36.7,
+          "SBP": 127.2,
+          "MAP": 87.3,
+          "DBP": 63.0,
+          "Resp": 13.4,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 71.9,
+          "O2Sat": 97.7,
+          "Temp": 36.7,
+          "SBP": 126.8,
+          "MAP": 84.8,
+          "DBP": 63.3,
+          "Resp": 13.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 72.7,
+          "O2Sat": 97.5,
+          "Temp": 36.8,
+          "SBP": 130.1,
+          "MAP": 85.3,
+          "DBP": 63.7,
+          "Resp": 14.0,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 72.8,
+          "O2Sat": 97.6,
+          "Temp": 36.8,
+          "SBP": 132.3,
+          "MAP": 86.5,
+          "DBP": 64.6,
+          "Resp": 13.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 10,
+          "HR": 72.0,
+          "O2Sat": 97.8,
+          "Temp": 36.7,
+          "SBP": 131.2,
+          "MAP": 85.2,
+          "DBP": 62.7,
+          "Resp": 15.3,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 11,
+          "HR": 73.9,
+          "O2Sat": 97.6,
+          "Temp": 36.8,
+          "SBP": 126.3,
+          "MAP": 86.6,
+          "DBP": 66.5,
+          "Resp": 15.2,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 12,
+          "HR": 74.7,
+          "O2Sat": 97.8,
+          "Temp": 36.7,
+          "SBP": 127.0,
+          "MAP": 87.5,
+          "DBP": 64.7,
+          "Resp": 15.0,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 13,
+          "HR": 73.4,
+          "O2Sat": 97.7,
+          "Temp": 36.8,
+          "SBP": 131.9,
+          "MAP": 87.8,
+          "DBP": 65.7,
+          "Resp": 15.2,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 14,
+          "HR": 75.2,
+          "O2Sat": 97.7,
+          "Temp": 36.8,
+          "SBP": 128.0,
+          "MAP": 84.5,
+          "DBP": 62.5,
+          "Resp": 14.1,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 15,
+          "HR": 73.5,
+          "O2Sat": 98.2,
+          "Temp": 36.9,
+          "SBP": 128.5,
+          "MAP": 88.0,
+          "DBP": 66.3,
+          "Resp": 15.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 16,
+          "HR": 74.1,
+          "O2Sat": 97.7,
+          "Temp": 36.7,
+          "SBP": 126.9,
+          "MAP": 85.0,
+          "DBP": 64.8,
+          "Resp": 15.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 17,
+          "HR": 76.1,
+          "O2Sat": 98.0,
+          "Temp": 36.8,
+          "SBP": 130.4,
+          "MAP": 84.5,
+          "DBP": 64.9,
+          "Resp": 15.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 18,
+          "HR": 76.1,
+          "O2Sat": 98.3,
+          "Temp": 36.8,
+          "SBP": 126.6,
+          "MAP": 87.3,
+          "DBP": 63.6,
+          "Resp": 15.3,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 19,
+          "HR": 77.0,
+          "O2Sat": 97.9,
+          "Temp": 36.8,
+          "SBP": 131.1,
+          "MAP": 87.0,
+          "DBP": 62.9,
+          "Resp": 14.0,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 20,
+          "HR": 73.9,
+          "O2Sat": 98.4,
+          "Temp": 36.8,
+          "SBP": 126.2,
+          "MAP": 87.3,
+          "DBP": 66.1,
+          "Resp": 15.1,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 21,
+          "HR": 74.9,
+          "O2Sat": 98.0,
+          "Temp": 36.7,
+          "SBP": 125.3,
+          "MAP": 87.8,
+          "DBP": 64.7,
+          "Resp": 14.9,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 22,
+          "HR": 77.4,
+          "O2Sat": 97.9,
+          "Temp": 36.9,
+          "SBP": 130.1,
+          "MAP": 84.7,
+          "DBP": 63.1,
+          "Resp": 14.5,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 23,
+          "HR": 74.8,
+          "O2Sat": 98.1,
+          "Temp": 36.7,
+          "SBP": 127.6,
+          "MAP": 84.3,
+          "DBP": 65.7,
+          "Resp": 14.7,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 24,
+          "HR": 75.8,
+          "O2Sat": 98.1,
+          "Temp": 36.9,
+          "SBP": 127.5,
+          "MAP": 87.4,
+          "DBP": 64.0,
+          "Resp": 15.1,
+          "Age": 51,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "deteriorating_12h": {
+      "patient_id": "demo-septic-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 85.1,
+          "O2Sat": 96.5,
+          "Temp": 37.0,
+          "SBP": 116.1,
+          "MAP": 77.1,
+          "DBP": 60.2,
+          "Resp": 16.3,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 88.8,
+          "O2Sat": 96.7,
+          "Temp": 37.2,
+          "SBP": 113.7,
+          "MAP": 76.9,
+          "DBP": 57.6,
+          "Resp": 18.7,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 91.2,
+          "O2Sat": 96.0,
+          "Temp": 37.3,
+          "SBP": 110.1,
+          "MAP": 75.8,
+          "DBP": 55.8,
+          "Resp": 19.3,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0,
+          "Lactate": 1.8,
+          "WBC": 10.0,
+          "Creatinine": 1.3
+        },
+        {
+          "ICULOS": 4,
+          "HR": 97.8,
+          "O2Sat": 95.8,
+          "Temp": 37.5,
+          "SBP": 108.9,
+          "MAP": 72.5,
+          "DBP": 54.1,
+          "Resp": 20.7,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 100.4,
+          "O2Sat": 94.9,
+          "Temp": 37.7,
+          "SBP": 107.6,
+          "MAP": 71.1,
+          "DBP": 54.0,
+          "Resp": 22.2,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 103.6,
+          "O2Sat": 94.3,
+          "Temp": 38.0,
+          "SBP": 103.7,
+          "MAP": 66.6,
+          "DBP": 49.3,
+          "Resp": 22.3,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 106.7,
+          "O2Sat": 93.5,
+          "Temp": 38.0,
+          "SBP": 99.4,
+          "MAP": 67.0,
+          "DBP": 50.8,
+          "Resp": 22.9,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 113.2,
+          "O2Sat": 93.3,
+          "Temp": 38.1,
+          "SBP": 97.4,
+          "MAP": 65.6,
+          "DBP": 46.4,
+          "Resp": 25.5,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 115.9,
+          "O2Sat": 92.6,
+          "Temp": 38.5,
+          "SBP": 93.8,
+          "MAP": 60.2,
+          "DBP": 45.6,
+          "Resp": 25.8,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0,
+          "Lactate": 3.7,
+          "WBC": 16.0,
+          "Creatinine": 2.0
+        },
+        {
+          "ICULOS": 10,
+          "HR": 119.5,
+          "O2Sat": 91.8,
+          "Temp": 38.5,
+          "SBP": 89.9,
+          "MAP": 57.4,
+          "DBP": 44.5,
+          "Resp": 26.7,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 11,
+          "HR": 122.2,
+          "O2Sat": 91.4,
+          "Temp": 38.8,
+          "SBP": 85.3,
+          "MAP": 55.4,
+          "DBP": 44.6,
+          "Resp": 28.5,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 12,
+          "HR": 129.9,
+          "O2Sat": 90.6,
+          "Temp": 38.9,
+          "SBP": 79.2,
+          "MAP": 56.1,
+          "DBP": 40.1,
+          "Resp": 28.3,
+          "Age": 72,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "deteriorating_24h": {
+      "patient_id": "demo-septic-02",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 79.7,
+          "O2Sat": 98.4,
+          "Temp": 37.0,
+          "SBP": 120.6,
+          "MAP": 80.3,
+          "DBP": 62.7,
+          "Resp": 16.1,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 83.2,
+          "O2Sat": 97.2,
+          "Temp": 36.9,
+          "SBP": 121.2,
+          "MAP": 80.2,
+          "DBP": 58.3,
+          "Resp": 17.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 85.3,
+          "O2Sat": 97.6,
+          "Temp": 37.0,
+          "SBP": 120.3,
+          "MAP": 77.4,
+          "DBP": 60.5,
+          "Resp": 17.3,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0,
+          "Lactate": 1.4,
+          "WBC": 10.0,
+          "Creatinine": 1.1
+        },
+        {
+          "ICULOS": 4,
+          "HR": 86.5,
+          "O2Sat": 97.0,
+          "Temp": 37.3,
+          "SBP": 114.9,
+          "MAP": 76.4,
+          "DBP": 58.2,
+          "Resp": 17.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 88.0,
+          "O2Sat": 96.3,
+          "Temp": 37.2,
+          "SBP": 112.6,
+          "MAP": 75.9,
+          "DBP": 56.4,
+          "Resp": 19.3,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 91.1,
+          "O2Sat": 96.3,
+          "Temp": 37.3,
+          "SBP": 111.5,
+          "MAP": 73.4,
+          "DBP": 55.2,
+          "Resp": 18.5,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 95.3,
+          "O2Sat": 96.0,
+          "Temp": 37.4,
+          "SBP": 110.4,
+          "MAP": 75.8,
+          "DBP": 53.7,
+          "Resp": 20.8,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 96.5,
+          "O2Sat": 95.6,
+          "Temp": 37.7,
+          "SBP": 108.0,
+          "MAP": 72.8,
+          "DBP": 55.1,
+          "Resp": 21.8,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 98.5,
+          "O2Sat": 95.5,
+          "Temp": 37.7,
+          "SBP": 107.5,
+          "MAP": 71.1,
+          "DBP": 52.7,
+          "Resp": 20.7,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0,
+          "Lactate": 2.5,
+          "WBC": 13.2,
+          "Creatinine": 1.5
+        },
+        {
+          "ICULOS": 10,
+          "HR": 100.0,
+          "O2Sat": 94.4,
+          "Temp": 37.8,
+          "SBP": 103.3,
+          "MAP": 68.9,
+          "DBP": 50.7,
+          "Resp": 22.9,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 11,
+          "HR": 105.4,
+          "O2Sat": 94.7,
+          "Temp": 37.9,
+          "SBP": 101.3,
+          "MAP": 68.1,
+          "DBP": 51.3,
+          "Resp": 22.3,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 12,
+          "HR": 106.1,
+          "O2Sat": 93.9,
+          "Temp": 38.1,
+          "SBP": 103.8,
+          "MAP": 67.8,
+          "DBP": 49.5,
+          "Resp": 24.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 13,
+          "HR": 107.9,
+          "O2Sat": 93.7,
+          "Temp": 38.0,
+          "SBP": 98.3,
+          "MAP": 66.3,
+          "DBP": 49.5,
+          "Resp": 23.7,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 14,
+          "HR": 111.1,
+          "O2Sat": 93.0,
+          "Temp": 38.2,
+          "SBP": 94.7,
+          "MAP": 64.7,
+          "DBP": 46.7,
+          "Resp": 24.1,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 15,
+          "HR": 112.7,
+          "O2Sat": 92.9,
+          "Temp": 38.3,
+          "SBP": 95.4,
+          "MAP": 64.8,
+          "DBP": 48.2,
+          "Resp": 26.2,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0,
+          "Lactate": 3.6,
+          "WBC": 16.3,
+          "Creatinine": 1.9
+        },
+        {
+          "ICULOS": 16,
+          "HR": 117.4,
+          "O2Sat": 92.7,
+          "Temp": 38.4,
+          "SBP": 96.2,
+          "MAP": 61.1,
+          "DBP": 47.5,
+          "Resp": 26.7,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 17,
+          "HR": 116.4,
+          "O2Sat": 92.8,
+          "Temp": 38.6,
+          "SBP": 92.2,
+          "MAP": 62.2,
+          "DBP": 46.9,
+          "Resp": 26.4,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 18,
+          "HR": 120.7,
+          "O2Sat": 92.1,
+          "Temp": 38.7,
+          "SBP": 91.3,
+          "MAP": 61.3,
+          "DBP": 45.1,
+          "Resp": 28.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 19,
+          "HR": 123.8,
+          "O2Sat": 91.9,
+          "Temp": 38.6,
+          "SBP": 84.8,
+          "MAP": 57.2,
+          "DBP": 43.2,
+          "Resp": 27.7,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 20,
+          "HR": 126.8,
+          "O2Sat": 91.4,
+          "Temp": 38.8,
+          "SBP": 86.4,
+          "MAP": 58.1,
+          "DBP": 42.8,
+          "Resp": 28.2,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 21,
+          "HR": 129.0,
+          "O2Sat": 91.3,
+          "Temp": 38.9,
+          "SBP": 84.0,
+          "MAP": 56.7,
+          "DBP": 40.1,
+          "Resp": 30.4,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0,
+          "Lactate": 4.7,
+          "WBC": 19.4,
+          "Creatinine": 2.2
+        },
+        {
+          "ICULOS": 22,
+          "HR": 129.2,
+          "O2Sat": 90.3,
+          "Temp": 39.0,
+          "SBP": 83.2,
+          "MAP": 53.6,
+          "DBP": 41.9,
+          "Resp": 31.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 23,
+          "HR": 132.6,
+          "O2Sat": 90.2,
+          "Temp": 39.1,
+          "SBP": 81.0,
+          "MAP": 54.6,
+          "DBP": 40.4,
+          "Resp": 31.6,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 24,
+          "HR": 133.3,
+          "O2Sat": 89.6,
+          "Temp": 39.2,
+          "SBP": 79.5,
+          "MAP": 51.5,
+          "DBP": 39.3,
+          "Resp": 31.0,
+          "Age": 68,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "elderly_hypotensive": {
+      "patient_id": "demo-elderly-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 93.2,
+          "O2Sat": 94.8,
+          "Temp": 37.2,
+          "SBP": 106.2,
+          "MAP": 71.1,
+          "DBP": 51.7,
+          "Resp": 20.0,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 95.7,
+          "O2Sat": 94.8,
+          "Temp": 37.2,
+          "SBP": 106.2,
+          "MAP": 68.4,
+          "DBP": 53.8,
+          "Resp": 21.2,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 94.8,
+          "O2Sat": 94.6,
+          "Temp": 37.4,
+          "SBP": 105.5,
+          "MAP": 68.6,
+          "DBP": 50.4,
+          "Resp": 20.1,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0,
+          "Lactate": 2.0,
+          "WBC": 10.6,
+          "Creatinine": 1.2
+        },
+        {
+          "ICULOS": 4,
+          "HR": 99.4,
+          "O2Sat": 94.2,
+          "Temp": 37.4,
+          "SBP": 99.3,
+          "MAP": 68.1,
+          "DBP": 52.5,
+          "Resp": 20.3,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 99.8,
+          "O2Sat": 94.3,
+          "Temp": 37.5,
+          "SBP": 101.5,
+          "MAP": 66.1,
+          "DBP": 51.7,
+          "Resp": 21.4,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 97.5,
+          "O2Sat": 93.6,
+          "Temp": 37.5,
+          "SBP": 98.8,
+          "MAP": 65.6,
+          "DBP": 48.1,
+          "Resp": 21.5,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 99.6,
+          "O2Sat": 94.3,
+          "Temp": 37.4,
+          "SBP": 99.4,
+          "MAP": 67.0,
+          "DBP": 47.5,
+          "Resp": 23.0,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 102.0,
+          "O2Sat": 94.2,
+          "Temp": 37.5,
+          "SBP": 96.0,
+          "MAP": 64.4,
+          "DBP": 50.4,
+          "Resp": 22.6,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 101.5,
+          "O2Sat": 93.5,
+          "Temp": 37.6,
+          "SBP": 92.9,
+          "MAP": 62.5,
+          "DBP": 49.1,
+          "Resp": 22.4,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0,
+          "Lactate": 2.4,
+          "WBC": 12.4,
+          "Creatinine": 1.7
+        },
+        {
+          "ICULOS": 10,
+          "HR": 104.7,
+          "O2Sat": 93.2,
+          "Temp": 37.6,
+          "SBP": 94.5,
+          "MAP": 62.0,
+          "DBP": 46.7,
+          "Resp": 24.1,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 11,
+          "HR": 105.4,
+          "O2Sat": 93.5,
+          "Temp": 37.8,
+          "SBP": 95.7,
+          "MAP": 64.2,
+          "DBP": 46.8,
+          "Resp": 24.0,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 12,
+          "HR": 102.9,
+          "O2Sat": 93.3,
+          "Temp": 37.8,
+          "SBP": 93.6,
+          "MAP": 62.3,
+          "DBP": 45.2,
+          "Resp": 23.0,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 13,
+          "HR": 107.3,
+          "O2Sat": 92.5,
+          "Temp": 37.8,
+          "SBP": 89.9,
+          "MAP": 60.1,
+          "DBP": 46.4,
+          "Resp": 25.2,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 14,
+          "HR": 105.5,
+          "O2Sat": 92.9,
+          "Temp": 37.8,
+          "SBP": 90.0,
+          "MAP": 59.7,
+          "DBP": 43.5,
+          "Resp": 23.9,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 15,
+          "HR": 106.2,
+          "O2Sat": 92.9,
+          "Temp": 37.9,
+          "SBP": 86.8,
+          "MAP": 60.9,
+          "DBP": 46.3,
+          "Resp": 24.8,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0,
+          "Lactate": 2.9,
+          "WBC": 14.1,
+          "Creatinine": 2.2
+        },
+        {
+          "ICULOS": 16,
+          "HR": 106.8,
+          "O2Sat": 92.0,
+          "Temp": 37.9,
+          "SBP": 86.4,
+          "MAP": 56.9,
+          "DBP": 42.6,
+          "Resp": 24.8,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 17,
+          "HR": 109.4,
+          "O2Sat": 92.6,
+          "Temp": 38.1,
+          "SBP": 85.7,
+          "MAP": 57.4,
+          "DBP": 43.2,
+          "Resp": 25.4,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 18,
+          "HR": 109.4,
+          "O2Sat": 91.6,
+          "Temp": 38.1,
+          "SBP": 87.8,
+          "MAP": 55.5,
+          "DBP": 42.5,
+          "Resp": 26.3,
+          "Age": 84,
+          "Gender": 1,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "young_fever": {
+      "patient_id": "demo-young-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 91.5,
+          "O2Sat": 97.7,
+          "Temp": 37.5,
+          "SBP": 123.5,
+          "MAP": 83.3,
+          "DBP": 62.3,
+          "Resp": 18.9,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 93.8,
+          "O2Sat": 98.4,
+          "Temp": 37.5,
+          "SBP": 120.7,
+          "MAP": 83.6,
+          "DBP": 63.4,
+          "Resp": 18.6,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 3,
+          "HR": 95.2,
+          "O2Sat": 97.5,
+          "Temp": 37.7,
+          "SBP": 124.7,
+          "MAP": 83.1,
+          "DBP": 62.5,
+          "Resp": 20.3,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 4,
+          "HR": 96.3,
+          "O2Sat": 97.6,
+          "Temp": 37.8,
+          "SBP": 120.8,
+          "MAP": 81.6,
+          "DBP": 62.1,
+          "Resp": 20.4,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 5,
+          "HR": 100.4,
+          "O2Sat": 98.3,
+          "Temp": 38.0,
+          "SBP": 119.5,
+          "MAP": 78.0,
+          "DBP": 60.7,
+          "Resp": 20.1,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 6,
+          "HR": 103.9,
+          "O2Sat": 98.1,
+          "Temp": 38.1,
+          "SBP": 115.5,
+          "MAP": 77.9,
+          "DBP": 59.4,
+          "Resp": 21.7,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 7,
+          "HR": 103.1,
+          "O2Sat": 97.6,
+          "Temp": 38.2,
+          "SBP": 116.8,
+          "MAP": 77.5,
+          "DBP": 57.1,
+          "Resp": 22.2,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 8,
+          "HR": 105.2,
+          "O2Sat": 97.8,
+          "Temp": 38.3,
+          "SBP": 117.6,
+          "MAP": 77.6,
+          "DBP": 59.0,
+          "Resp": 22.6,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 9,
+          "HR": 108.5,
+          "O2Sat": 97.7,
+          "Temp": 38.6,
+          "SBP": 114.7,
+          "MAP": 75.2,
+          "DBP": 54.8,
+          "Resp": 23.3,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        },
+        {
+          "ICULOS": 10,
+          "HR": 112.7,
+          "O2Sat": 97.9,
+          "Temp": 38.6,
+          "SBP": 113.0,
+          "MAP": 76.7,
+          "DBP": 54.9,
+          "Resp": 23.1,
+          "Age": 29,
+          "Gender": 0,
+          "HospAdmTime": -20.0
+        }
+      ]
+    },
+    "single_hour": {
+      "patient_id": "demo-new-admit",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 92,
+          "Age": 58,
+          "Gender": 1
+        }
+      ]
+    },
+    "sparse_vitals": {
+      "patient_id": "demo-sparse-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 88
+        },
+        {
+          "ICULOS": 2
+        },
+        {
+          "ICULOS": 3,
+          "HR": 97,
+          "Resp": 21
+        },
+        {
+          "ICULOS": 4
+        },
+        {
+          "ICULOS": 5,
+          "HR": 104,
+          "Temp": 38.0
+        }
+      ]
+    },
+    "explicit_nulls": {
+      "patient_id": "demo-nulls-01",
+      "hours": [
+        {
+          "ICULOS": 1,
+          "HR": 80,
+          "SBP": null,
+          "Lactate": null,
+          "Age": 45,
+          "Gender": 0
+        },
+        {
+          "ICULOS": 2,
+          "HR": 83,
+          "SBP": 118,
+          "Lactate": 1.1
+        }
+      ]
+    }
+  },
+  "ward_batch": {
+    "stays": [
+      {
+        "patient_id": "demo-stable-01",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 77.3,
+            "O2Sat": 97.7,
+            "Temp": 36.8,
+            "SBP": 121.4,
+            "MAP": 83.2,
+            "DBP": 61.5,
+            "Resp": 14.1,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 78.2,
+            "O2Sat": 97.5,
+            "Temp": 36.8,
+            "SBP": 121.2,
+            "MAP": 81.3,
+            "DBP": 61.6,
+            "Resp": 15.7,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 76.9,
+            "O2Sat": 97.7,
+            "Temp": 36.8,
+            "SBP": 126.3,
+            "MAP": 83.1,
+            "DBP": 61.4,
+            "Resp": 16.0,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 4,
+            "HR": 76.7,
+            "O2Sat": 98.4,
+            "Temp": 36.8,
+            "SBP": 121.3,
+            "MAP": 81.2,
+            "DBP": 61.0,
+            "Resp": 15.6,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 77.5,
+            "O2Sat": 98.1,
+            "Temp": 36.9,
+            "SBP": 122.5,
+            "MAP": 82.8,
+            "DBP": 59.9,
+            "Resp": 14.1,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 77.7,
+            "O2Sat": 98.2,
+            "Temp": 36.8,
+            "SBP": 122.0,
+            "MAP": 82.8,
+            "DBP": 61.4,
+            "Resp": 14.6,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 80.3,
+            "O2Sat": 98.2,
+            "Temp": 36.8,
+            "SBP": 123.4,
+            "MAP": 82.4,
+            "DBP": 63.0,
+            "Resp": 15.5,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 78.4,
+            "O2Sat": 98.5,
+            "Temp": 36.8,
+            "SBP": 122.2,
+            "MAP": 83.3,
+            "DBP": 60.0,
+            "Resp": 15.0,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 77.6,
+            "O2Sat": 98.2,
+            "Temp": 36.9,
+            "SBP": 123.0,
+            "MAP": 83.6,
+            "DBP": 60.5,
+            "Resp": 15.4,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 10,
+            "HR": 80.0,
+            "O2Sat": 98.1,
+            "Temp": 36.9,
+            "SBP": 124.4,
+            "MAP": 83.8,
+            "DBP": 61.1,
+            "Resp": 15.3,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 11,
+            "HR": 78.1,
+            "O2Sat": 98.2,
+            "Temp": 36.9,
+            "SBP": 125.1,
+            "MAP": 83.1,
+            "DBP": 60.2,
+            "Resp": 14.8,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 12,
+            "HR": 80.7,
+            "O2Sat": 97.5,
+            "Temp": 36.9,
+            "SBP": 120.0,
+            "MAP": 80.2,
+            "DBP": 59.2,
+            "Resp": 15.5,
+            "Age": 64,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-stable-02",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 70.5,
+            "O2Sat": 97.7,
+            "Temp": 36.7,
+            "SBP": 132.2,
+            "MAP": 85.4,
+            "DBP": 64.8,
+            "Resp": 14.1,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 73.7,
+            "O2Sat": 98.3,
+            "Temp": 36.8,
+            "SBP": 128.6,
+            "MAP": 86.7,
+            "DBP": 64.4,
+            "Resp": 14.8,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 74.2,
+            "O2Sat": 97.7,
+            "Temp": 36.6,
+            "SBP": 128.2,
+            "MAP": 85.9,
+            "DBP": 64.9,
+            "Resp": 14.3,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 4,
+            "HR": 71.6,
+            "O2Sat": 97.5,
+            "Temp": 36.7,
+            "SBP": 129.0,
+            "MAP": 87.2,
+            "DBP": 66.7,
+            "Resp": 14.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 72.8,
+            "O2Sat": 98.1,
+            "Temp": 36.8,
+            "SBP": 127.0,
+            "MAP": 88.5,
+            "DBP": 65.9,
+            "Resp": 14.9,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 74.1,
+            "O2Sat": 97.9,
+            "Temp": 36.7,
+            "SBP": 127.2,
+            "MAP": 87.3,
+            "DBP": 63.0,
+            "Resp": 13.4,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 71.9,
+            "O2Sat": 97.7,
+            "Temp": 36.7,
+            "SBP": 126.8,
+            "MAP": 84.8,
+            "DBP": 63.3,
+            "Resp": 13.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 72.7,
+            "O2Sat": 97.5,
+            "Temp": 36.8,
+            "SBP": 130.1,
+            "MAP": 85.3,
+            "DBP": 63.7,
+            "Resp": 14.0,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 72.8,
+            "O2Sat": 97.6,
+            "Temp": 36.8,
+            "SBP": 132.3,
+            "MAP": 86.5,
+            "DBP": 64.6,
+            "Resp": 13.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 10,
+            "HR": 72.0,
+            "O2Sat": 97.8,
+            "Temp": 36.7,
+            "SBP": 131.2,
+            "MAP": 85.2,
+            "DBP": 62.7,
+            "Resp": 15.3,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 11,
+            "HR": 73.9,
+            "O2Sat": 97.6,
+            "Temp": 36.8,
+            "SBP": 126.3,
+            "MAP": 86.6,
+            "DBP": 66.5,
+            "Resp": 15.2,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 12,
+            "HR": 74.7,
+            "O2Sat": 97.8,
+            "Temp": 36.7,
+            "SBP": 127.0,
+            "MAP": 87.5,
+            "DBP": 64.7,
+            "Resp": 15.0,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 13,
+            "HR": 73.4,
+            "O2Sat": 97.7,
+            "Temp": 36.8,
+            "SBP": 131.9,
+            "MAP": 87.8,
+            "DBP": 65.7,
+            "Resp": 15.2,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 14,
+            "HR": 75.2,
+            "O2Sat": 97.7,
+            "Temp": 36.8,
+            "SBP": 128.0,
+            "MAP": 84.5,
+            "DBP": 62.5,
+            "Resp": 14.1,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 15,
+            "HR": 73.5,
+            "O2Sat": 98.2,
+            "Temp": 36.9,
+            "SBP": 128.5,
+            "MAP": 88.0,
+            "DBP": 66.3,
+            "Resp": 15.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 16,
+            "HR": 74.1,
+            "O2Sat": 97.7,
+            "Temp": 36.7,
+            "SBP": 126.9,
+            "MAP": 85.0,
+            "DBP": 64.8,
+            "Resp": 15.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 17,
+            "HR": 76.1,
+            "O2Sat": 98.0,
+            "Temp": 36.8,
+            "SBP": 130.4,
+            "MAP": 84.5,
+            "DBP": 64.9,
+            "Resp": 15.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 18,
+            "HR": 76.1,
+            "O2Sat": 98.3,
+            "Temp": 36.8,
+            "SBP": 126.6,
+            "MAP": 87.3,
+            "DBP": 63.6,
+            "Resp": 15.3,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 19,
+            "HR": 77.0,
+            "O2Sat": 97.9,
+            "Temp": 36.8,
+            "SBP": 131.1,
+            "MAP": 87.0,
+            "DBP": 62.9,
+            "Resp": 14.0,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 20,
+            "HR": 73.9,
+            "O2Sat": 98.4,
+            "Temp": 36.8,
+            "SBP": 126.2,
+            "MAP": 87.3,
+            "DBP": 66.1,
+            "Resp": 15.1,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 21,
+            "HR": 74.9,
+            "O2Sat": 98.0,
+            "Temp": 36.7,
+            "SBP": 125.3,
+            "MAP": 87.8,
+            "DBP": 64.7,
+            "Resp": 14.9,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 22,
+            "HR": 77.4,
+            "O2Sat": 97.9,
+            "Temp": 36.9,
+            "SBP": 130.1,
+            "MAP": 84.7,
+            "DBP": 63.1,
+            "Resp": 14.5,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 23,
+            "HR": 74.8,
+            "O2Sat": 98.1,
+            "Temp": 36.7,
+            "SBP": 127.6,
+            "MAP": 84.3,
+            "DBP": 65.7,
+            "Resp": 14.7,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 24,
+            "HR": 75.8,
+            "O2Sat": 98.1,
+            "Temp": 36.9,
+            "SBP": 127.5,
+            "MAP": 87.4,
+            "DBP": 64.0,
+            "Resp": 15.1,
+            "Age": 51,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-septic-01",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 85.1,
+            "O2Sat": 96.5,
+            "Temp": 37.0,
+            "SBP": 116.1,
+            "MAP": 77.1,
+            "DBP": 60.2,
+            "Resp": 16.3,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 88.8,
+            "O2Sat": 96.7,
+            "Temp": 37.2,
+            "SBP": 113.7,
+            "MAP": 76.9,
+            "DBP": 57.6,
+            "Resp": 18.7,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 91.2,
+            "O2Sat": 96.0,
+            "Temp": 37.3,
+            "SBP": 110.1,
+            "MAP": 75.8,
+            "DBP": 55.8,
+            "Resp": 19.3,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0,
+            "Lactate": 1.8,
+            "WBC": 10.0,
+            "Creatinine": 1.3
+          },
+          {
+            "ICULOS": 4,
+            "HR": 97.8,
+            "O2Sat": 95.8,
+            "Temp": 37.5,
+            "SBP": 108.9,
+            "MAP": 72.5,
+            "DBP": 54.1,
+            "Resp": 20.7,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 100.4,
+            "O2Sat": 94.9,
+            "Temp": 37.7,
+            "SBP": 107.6,
+            "MAP": 71.1,
+            "DBP": 54.0,
+            "Resp": 22.2,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 103.6,
+            "O2Sat": 94.3,
+            "Temp": 38.0,
+            "SBP": 103.7,
+            "MAP": 66.6,
+            "DBP": 49.3,
+            "Resp": 22.3,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 106.7,
+            "O2Sat": 93.5,
+            "Temp": 38.0,
+            "SBP": 99.4,
+            "MAP": 67.0,
+            "DBP": 50.8,
+            "Resp": 22.9,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 113.2,
+            "O2Sat": 93.3,
+            "Temp": 38.1,
+            "SBP": 97.4,
+            "MAP": 65.6,
+            "DBP": 46.4,
+            "Resp": 25.5,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 115.9,
+            "O2Sat": 92.6,
+            "Temp": 38.5,
+            "SBP": 93.8,
+            "MAP": 60.2,
+            "DBP": 45.6,
+            "Resp": 25.8,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0,
+            "Lactate": 3.7,
+            "WBC": 16.0,
+            "Creatinine": 2.0
+          },
+          {
+            "ICULOS": 10,
+            "HR": 119.5,
+            "O2Sat": 91.8,
+            "Temp": 38.5,
+            "SBP": 89.9,
+            "MAP": 57.4,
+            "DBP": 44.5,
+            "Resp": 26.7,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 11,
+            "HR": 122.2,
+            "O2Sat": 91.4,
+            "Temp": 38.8,
+            "SBP": 85.3,
+            "MAP": 55.4,
+            "DBP": 44.6,
+            "Resp": 28.5,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 12,
+            "HR": 129.9,
+            "O2Sat": 90.6,
+            "Temp": 38.9,
+            "SBP": 79.2,
+            "MAP": 56.1,
+            "DBP": 40.1,
+            "Resp": 28.3,
+            "Age": 72,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-septic-02",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 79.7,
+            "O2Sat": 98.4,
+            "Temp": 37.0,
+            "SBP": 120.6,
+            "MAP": 80.3,
+            "DBP": 62.7,
+            "Resp": 16.1,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 83.2,
+            "O2Sat": 97.2,
+            "Temp": 36.9,
+            "SBP": 121.2,
+            "MAP": 80.2,
+            "DBP": 58.3,
+            "Resp": 17.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 85.3,
+            "O2Sat": 97.6,
+            "Temp": 37.0,
+            "SBP": 120.3,
+            "MAP": 77.4,
+            "DBP": 60.5,
+            "Resp": 17.3,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0,
+            "Lactate": 1.4,
+            "WBC": 10.0,
+            "Creatinine": 1.1
+          },
+          {
+            "ICULOS": 4,
+            "HR": 86.5,
+            "O2Sat": 97.0,
+            "Temp": 37.3,
+            "SBP": 114.9,
+            "MAP": 76.4,
+            "DBP": 58.2,
+            "Resp": 17.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 88.0,
+            "O2Sat": 96.3,
+            "Temp": 37.2,
+            "SBP": 112.6,
+            "MAP": 75.9,
+            "DBP": 56.4,
+            "Resp": 19.3,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 91.1,
+            "O2Sat": 96.3,
+            "Temp": 37.3,
+            "SBP": 111.5,
+            "MAP": 73.4,
+            "DBP": 55.2,
+            "Resp": 18.5,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 95.3,
+            "O2Sat": 96.0,
+            "Temp": 37.4,
+            "SBP": 110.4,
+            "MAP": 75.8,
+            "DBP": 53.7,
+            "Resp": 20.8,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 96.5,
+            "O2Sat": 95.6,
+            "Temp": 37.7,
+            "SBP": 108.0,
+            "MAP": 72.8,
+            "DBP": 55.1,
+            "Resp": 21.8,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 98.5,
+            "O2Sat": 95.5,
+            "Temp": 37.7,
+            "SBP": 107.5,
+            "MAP": 71.1,
+            "DBP": 52.7,
+            "Resp": 20.7,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0,
+            "Lactate": 2.5,
+            "WBC": 13.2,
+            "Creatinine": 1.5
+          },
+          {
+            "ICULOS": 10,
+            "HR": 100.0,
+            "O2Sat": 94.4,
+            "Temp": 37.8,
+            "SBP": 103.3,
+            "MAP": 68.9,
+            "DBP": 50.7,
+            "Resp": 22.9,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 11,
+            "HR": 105.4,
+            "O2Sat": 94.7,
+            "Temp": 37.9,
+            "SBP": 101.3,
+            "MAP": 68.1,
+            "DBP": 51.3,
+            "Resp": 22.3,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 12,
+            "HR": 106.1,
+            "O2Sat": 93.9,
+            "Temp": 38.1,
+            "SBP": 103.8,
+            "MAP": 67.8,
+            "DBP": 49.5,
+            "Resp": 24.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 13,
+            "HR": 107.9,
+            "O2Sat": 93.7,
+            "Temp": 38.0,
+            "SBP": 98.3,
+            "MAP": 66.3,
+            "DBP": 49.5,
+            "Resp": 23.7,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 14,
+            "HR": 111.1,
+            "O2Sat": 93.0,
+            "Temp": 38.2,
+            "SBP": 94.7,
+            "MAP": 64.7,
+            "DBP": 46.7,
+            "Resp": 24.1,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 15,
+            "HR": 112.7,
+            "O2Sat": 92.9,
+            "Temp": 38.3,
+            "SBP": 95.4,
+            "MAP": 64.8,
+            "DBP": 48.2,
+            "Resp": 26.2,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0,
+            "Lactate": 3.6,
+            "WBC": 16.3,
+            "Creatinine": 1.9
+          },
+          {
+            "ICULOS": 16,
+            "HR": 117.4,
+            "O2Sat": 92.7,
+            "Temp": 38.4,
+            "SBP": 96.2,
+            "MAP": 61.1,
+            "DBP": 47.5,
+            "Resp": 26.7,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 17,
+            "HR": 116.4,
+            "O2Sat": 92.8,
+            "Temp": 38.6,
+            "SBP": 92.2,
+            "MAP": 62.2,
+            "DBP": 46.9,
+            "Resp": 26.4,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 18,
+            "HR": 120.7,
+            "O2Sat": 92.1,
+            "Temp": 38.7,
+            "SBP": 91.3,
+            "MAP": 61.3,
+            "DBP": 45.1,
+            "Resp": 28.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 19,
+            "HR": 123.8,
+            "O2Sat": 91.9,
+            "Temp": 38.6,
+            "SBP": 84.8,
+            "MAP": 57.2,
+            "DBP": 43.2,
+            "Resp": 27.7,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 20,
+            "HR": 126.8,
+            "O2Sat": 91.4,
+            "Temp": 38.8,
+            "SBP": 86.4,
+            "MAP": 58.1,
+            "DBP": 42.8,
+            "Resp": 28.2,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 21,
+            "HR": 129.0,
+            "O2Sat": 91.3,
+            "Temp": 38.9,
+            "SBP": 84.0,
+            "MAP": 56.7,
+            "DBP": 40.1,
+            "Resp": 30.4,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0,
+            "Lactate": 4.7,
+            "WBC": 19.4,
+            "Creatinine": 2.2
+          },
+          {
+            "ICULOS": 22,
+            "HR": 129.2,
+            "O2Sat": 90.3,
+            "Temp": 39.0,
+            "SBP": 83.2,
+            "MAP": 53.6,
+            "DBP": 41.9,
+            "Resp": 31.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 23,
+            "HR": 132.6,
+            "O2Sat": 90.2,
+            "Temp": 39.1,
+            "SBP": 81.0,
+            "MAP": 54.6,
+            "DBP": 40.4,
+            "Resp": 31.6,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 24,
+            "HR": 133.3,
+            "O2Sat": 89.6,
+            "Temp": 39.2,
+            "SBP": 79.5,
+            "MAP": 51.5,
+            "DBP": 39.3,
+            "Resp": 31.0,
+            "Age": 68,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-elderly-01",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 93.2,
+            "O2Sat": 94.8,
+            "Temp": 37.2,
+            "SBP": 106.2,
+            "MAP": 71.1,
+            "DBP": 51.7,
+            "Resp": 20.0,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 95.7,
+            "O2Sat": 94.8,
+            "Temp": 37.2,
+            "SBP": 106.2,
+            "MAP": 68.4,
+            "DBP": 53.8,
+            "Resp": 21.2,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 94.8,
+            "O2Sat": 94.6,
+            "Temp": 37.4,
+            "SBP": 105.5,
+            "MAP": 68.6,
+            "DBP": 50.4,
+            "Resp": 20.1,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0,
+            "Lactate": 2.0,
+            "WBC": 10.6,
+            "Creatinine": 1.2
+          },
+          {
+            "ICULOS": 4,
+            "HR": 99.4,
+            "O2Sat": 94.2,
+            "Temp": 37.4,
+            "SBP": 99.3,
+            "MAP": 68.1,
+            "DBP": 52.5,
+            "Resp": 20.3,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 99.8,
+            "O2Sat": 94.3,
+            "Temp": 37.5,
+            "SBP": 101.5,
+            "MAP": 66.1,
+            "DBP": 51.7,
+            "Resp": 21.4,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 97.5,
+            "O2Sat": 93.6,
+            "Temp": 37.5,
+            "SBP": 98.8,
+            "MAP": 65.6,
+            "DBP": 48.1,
+            "Resp": 21.5,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 99.6,
+            "O2Sat": 94.3,
+            "Temp": 37.4,
+            "SBP": 99.4,
+            "MAP": 67.0,
+            "DBP": 47.5,
+            "Resp": 23.0,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 102.0,
+            "O2Sat": 94.2,
+            "Temp": 37.5,
+            "SBP": 96.0,
+            "MAP": 64.4,
+            "DBP": 50.4,
+            "Resp": 22.6,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 101.5,
+            "O2Sat": 93.5,
+            "Temp": 37.6,
+            "SBP": 92.9,
+            "MAP": 62.5,
+            "DBP": 49.1,
+            "Resp": 22.4,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0,
+            "Lactate": 2.4,
+            "WBC": 12.4,
+            "Creatinine": 1.7
+          },
+          {
+            "ICULOS": 10,
+            "HR": 104.7,
+            "O2Sat": 93.2,
+            "Temp": 37.6,
+            "SBP": 94.5,
+            "MAP": 62.0,
+            "DBP": 46.7,
+            "Resp": 24.1,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 11,
+            "HR": 105.4,
+            "O2Sat": 93.5,
+            "Temp": 37.8,
+            "SBP": 95.7,
+            "MAP": 64.2,
+            "DBP": 46.8,
+            "Resp": 24.0,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 12,
+            "HR": 102.9,
+            "O2Sat": 93.3,
+            "Temp": 37.8,
+            "SBP": 93.6,
+            "MAP": 62.3,
+            "DBP": 45.2,
+            "Resp": 23.0,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 13,
+            "HR": 107.3,
+            "O2Sat": 92.5,
+            "Temp": 37.8,
+            "SBP": 89.9,
+            "MAP": 60.1,
+            "DBP": 46.4,
+            "Resp": 25.2,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 14,
+            "HR": 105.5,
+            "O2Sat": 92.9,
+            "Temp": 37.8,
+            "SBP": 90.0,
+            "MAP": 59.7,
+            "DBP": 43.5,
+            "Resp": 23.9,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 15,
+            "HR": 106.2,
+            "O2Sat": 92.9,
+            "Temp": 37.9,
+            "SBP": 86.8,
+            "MAP": 60.9,
+            "DBP": 46.3,
+            "Resp": 24.8,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0,
+            "Lactate": 2.9,
+            "WBC": 14.1,
+            "Creatinine": 2.2
+          },
+          {
+            "ICULOS": 16,
+            "HR": 106.8,
+            "O2Sat": 92.0,
+            "Temp": 37.9,
+            "SBP": 86.4,
+            "MAP": 56.9,
+            "DBP": 42.6,
+            "Resp": 24.8,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 17,
+            "HR": 109.4,
+            "O2Sat": 92.6,
+            "Temp": 38.1,
+            "SBP": 85.7,
+            "MAP": 57.4,
+            "DBP": 43.2,
+            "Resp": 25.4,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 18,
+            "HR": 109.4,
+            "O2Sat": 91.6,
+            "Temp": 38.1,
+            "SBP": 87.8,
+            "MAP": 55.5,
+            "DBP": 42.5,
+            "Resp": 26.3,
+            "Age": 84,
+            "Gender": 1,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-young-01",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 91.5,
+            "O2Sat": 97.7,
+            "Temp": 37.5,
+            "SBP": 123.5,
+            "MAP": 83.3,
+            "DBP": 62.3,
+            "Resp": 18.9,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 2,
+            "HR": 93.8,
+            "O2Sat": 98.4,
+            "Temp": 37.5,
+            "SBP": 120.7,
+            "MAP": 83.6,
+            "DBP": 63.4,
+            "Resp": 18.6,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 3,
+            "HR": 95.2,
+            "O2Sat": 97.5,
+            "Temp": 37.7,
+            "SBP": 124.7,
+            "MAP": 83.1,
+            "DBP": 62.5,
+            "Resp": 20.3,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 4,
+            "HR": 96.3,
+            "O2Sat": 97.6,
+            "Temp": 37.8,
+            "SBP": 120.8,
+            "MAP": 81.6,
+            "DBP": 62.1,
+            "Resp": 20.4,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 5,
+            "HR": 100.4,
+            "O2Sat": 98.3,
+            "Temp": 38.0,
+            "SBP": 119.5,
+            "MAP": 78.0,
+            "DBP": 60.7,
+            "Resp": 20.1,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 6,
+            "HR": 103.9,
+            "O2Sat": 98.1,
+            "Temp": 38.1,
+            "SBP": 115.5,
+            "MAP": 77.9,
+            "DBP": 59.4,
+            "Resp": 21.7,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 7,
+            "HR": 103.1,
+            "O2Sat": 97.6,
+            "Temp": 38.2,
+            "SBP": 116.8,
+            "MAP": 77.5,
+            "DBP": 57.1,
+            "Resp": 22.2,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 8,
+            "HR": 105.2,
+            "O2Sat": 97.8,
+            "Temp": 38.3,
+            "SBP": 117.6,
+            "MAP": 77.6,
+            "DBP": 59.0,
+            "Resp": 22.6,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 9,
+            "HR": 108.5,
+            "O2Sat": 97.7,
+            "Temp": 38.6,
+            "SBP": 114.7,
+            "MAP": 75.2,
+            "DBP": 54.8,
+            "Resp": 23.3,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          },
+          {
+            "ICULOS": 10,
+            "HR": 112.7,
+            "O2Sat": 97.9,
+            "Temp": 38.6,
+            "SBP": 113.0,
+            "MAP": 76.7,
+            "DBP": 54.9,
+            "Resp": 23.1,
+            "Age": 29,
+            "Gender": 0,
+            "HospAdmTime": -20.0
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-new-admit",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 92,
+            "Age": 58,
+            "Gender": 1
+          }
+        ]
+      },
+      {
+        "patient_id": "demo-sparse-01",
+        "hours": [
+          {
+            "ICULOS": 1,
+            "HR": 88
+          },
+          {
+            "ICULOS": 2
+          },
+          {
+            "ICULOS": 3,
+            "HR": 97,
+            "Resp": 21
+          },
+          {
+            "ICULOS": 4
+          },
+          {
+            "ICULOS": 5,
+            "HR": 104,
+            "Temp": 38.0
+          }
+        ]
+      }
+    ]
+  },
+  "error_cases": {
+    "422 SepsisLabel in input": {
+      "stays": [
+        {
+          "patient_id": "err-label",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 90,
+              "SepsisLabel": 0
+            }
+          ]
+        }
+      ]
+    },
+    "422 unknown field": {
+      "stays": [
+        {
+          "patient_id": "err-field",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 90,
+              "Banana": 3
+            }
+          ]
+        }
+      ]
+    },
+    "422 missing ICULOS": {
+      "stays": [
+        {
+          "patient_id": "err-iculos",
+          "hours": [
+            {
+              "HR": 90
+            }
+          ]
+        }
+      ]
+    },
+    "422 impossible heart rate": {
+      "stays": [
+        {
+          "patient_id": "err-hr",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 900
+            }
+          ]
+        }
+      ]
+    },
+    "422 string instead of number": {
+      "stays": [
+        {
+          "patient_id": "err-string",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": "fast"
+            }
+          ]
+        }
+      ]
+    },
+    "422 bad patient_id": {
+      "stays": [
+        {
+          "patient_id": "has spaces!",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 90
+            }
+          ]
+        }
+      ]
+    },
+    "422 empty stays": {
+      "stays": []
+    },
+    "422 empty hours": {
+      "stays": [
+        {
+          "patient_id": "err-empty",
+          "hours": []
+        }
+      ]
+    },
+    "422 duplicate patient_id": {
+      "stays": [
+        {
+          "patient_id": "dup",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 80
+            }
+          ]
+        },
+        {
+          "patient_id": "dup",
+          "hours": [
+            {
+              "ICULOS": 1,
+              "HR": 81
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

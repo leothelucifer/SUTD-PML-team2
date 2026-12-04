@@ -1,0 +1,1478 @@
+{
+  "info": {
+    "name": "Sepsis early warning: Lambda API demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Demo tests for the sepsis scoring Lambda function URL. All patients are synthetic. Set the `base_url` variable, then choose the auth that matches your function URL (see README)."
+  },
+  "auth": {
+    "type": "awsv4",
+    "awsv4": [
+      {
+        "key": "accessKey",
+        "value": "{{aws_access_key}}",
+        "type": "string"
+      },
+      {
+        "key": "secretKey",
+        "value": "{{aws_secret_key}}",
+        "type": "string"
+      },
+      {
+        "key": "sessionToken",
+        "value": "{{aws_session_token}}",
+        "type": "string"
+      },
+      {
+        "key": "region",
+        "value": "{{aws_region}}",
+        "type": "string"
+      },
+      {
+        "key": "service",
+        "value": "lambda",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Health and model",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Liveness. Returns model name, version and whether the model is synthetic."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));",
+                  "pm.test(\"has model name\", () => pm.expect(pm.response.json().model_name).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /model",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/model",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "model"
+              ]
+            },
+            "description": "Model card: threshold, cooldown, bundle SHA, feature contract."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"threshold present\", () => pm.expect(pm.response.json()).to.have.property(\"threshold\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. POST /score (one stay, every hour scored)",
+      "item": [
+        {
+          "name": "score: stable_12h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-stable-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 77.3,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.8,\n      \"SBP\": 121.4,\n      \"MAP\": 83.2,\n      \"DBP\": 61.5,\n      \"Resp\": 14.1,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 78.2,\n      \"O2Sat\": 97.5,\n      \"Temp\": 36.8,\n      \"SBP\": 121.2,\n      \"MAP\": 81.3,\n      \"DBP\": 61.6,\n      \"Resp\": 15.7,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 76.9,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.8,\n      \"SBP\": 126.3,\n      \"MAP\": 83.1,\n      \"DBP\": 61.4,\n      \"Resp\": 16.0,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 76.7,\n      \"O2Sat\": 98.4,\n      \"Temp\": 36.8,\n      \"SBP\": 121.3,\n      \"MAP\": 81.2,\n      \"DBP\": 61.0,\n      \"Resp\": 15.6,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 77.5,\n      \"O2Sat\": 98.1,\n      \"Temp\": 36.9,\n      \"SBP\": 122.5,\n      \"MAP\": 82.8,\n      \"DBP\": 59.9,\n      \"Resp\": 14.1,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 77.7,\n      \"O2Sat\": 98.2,\n      \"Temp\": 36.8,\n      \"SBP\": 122.0,\n      \"MAP\": 82.8,\n      \"DBP\": 61.4,\n      \"Resp\": 14.6,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 80.3,\n      \"O2Sat\": 98.2,\n      \"Temp\": 36.8,\n      \"SBP\": 123.4,\n      \"MAP\": 82.4,\n      \"DBP\": 63.0,\n      \"Resp\": 15.5,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 78.4,\n      \"O2Sat\": 98.5,\n      \"Temp\": 36.8,\n      \"SBP\": 122.2,\n      \"MAP\": 83.3,\n      \"DBP\": 60.0,\n      \"Resp\": 15.0,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 77.6,\n      \"O2Sat\": 98.2,\n      \"Temp\": 36.9,\n      \"SBP\": 123.0,\n      \"MAP\": 83.6,\n      \"DBP\": 60.5,\n      \"Resp\": 15.4,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 80.0,\n      \"O2Sat\": 98.1,\n      \"Temp\": 36.9,\n      \"SBP\": 124.4,\n      \"MAP\": 83.8,\n      \"DBP\": 61.1,\n      \"Resp\": 15.3,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 11,\n      \"HR\": 78.1,\n      \"O2Sat\": 98.2,\n      \"Temp\": 36.9,\n      \"SBP\": 125.1,\n      \"MAP\": 83.1,\n      \"DBP\": 60.2,\n      \"Resp\": 14.8,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 12,\n      \"HR\": 80.7,\n      \"O2Sat\": 97.5,\n      \"Temp\": 36.9,\n      \"SBP\": 120.0,\n      \"MAP\": 80.2,\n      \"DBP\": 59.2,\n      \"Resp\": 15.5,\n      \"Age\": 64,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: stable_24h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-stable-02\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 70.5,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.7,\n      \"SBP\": 132.2,\n      \"MAP\": 85.4,\n      \"DBP\": 64.8,\n      \"Resp\": 14.1,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 73.7,\n      \"O2Sat\": 98.3,\n      \"Temp\": 36.8,\n      \"SBP\": 128.6,\n      \"MAP\": 86.7,\n      \"DBP\": 64.4,\n      \"Resp\": 14.8,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 74.2,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.6,\n      \"SBP\": 128.2,\n      \"MAP\": 85.9,\n      \"DBP\": 64.9,\n      \"Resp\": 14.3,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 71.6,\n      \"O2Sat\": 97.5,\n      \"Temp\": 36.7,\n      \"SBP\": 129.0,\n      \"MAP\": 87.2,\n      \"DBP\": 66.7,\n      \"Resp\": 14.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 72.8,\n      \"O2Sat\": 98.1,\n      \"Temp\": 36.8,\n      \"SBP\": 127.0,\n      \"MAP\": 88.5,\n      \"DBP\": 65.9,\n      \"Resp\": 14.9,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 74.1,\n      \"O2Sat\": 97.9,\n      \"Temp\": 36.7,\n      \"SBP\": 127.2,\n      \"MAP\": 87.3,\n      \"DBP\": 63.0,\n      \"Resp\": 13.4,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 71.9,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.7,\n      \"SBP\": 126.8,\n      \"MAP\": 84.8,\n      \"DBP\": 63.3,\n      \"Resp\": 13.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 72.7,\n      \"O2Sat\": 97.5,\n      \"Temp\": 36.8,\n      \"SBP\": 130.1,\n      \"MAP\": 85.3,\n      \"DBP\": 63.7,\n      \"Resp\": 14.0,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 72.8,\n      \"O2Sat\": 97.6,\n      \"Temp\": 36.8,\n      \"SBP\": 132.3,\n      \"MAP\": 86.5,\n      \"DBP\": 64.6,\n      \"Resp\": 13.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 72.0,\n      \"O2Sat\": 97.8,\n      \"Temp\": 36.7,\n      \"SBP\": 131.2,\n      \"MAP\": 85.2,\n      \"DBP\": 62.7,\n      \"Resp\": 15.3,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 11,\n      \"HR\": 73.9,\n      \"O2Sat\": 97.6,\n      \"Temp\": 36.8,\n      \"SBP\": 126.3,\n      \"MAP\": 86.6,\n      \"DBP\": 66.5,\n      \"Resp\": 15.2,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 12,\n      \"HR\": 74.7,\n      \"O2Sat\": 97.8,\n      \"Temp\": 36.7,\n      \"SBP\": 127.0,\n      \"MAP\": 87.5,\n      \"DBP\": 64.7,\n      \"Resp\": 15.0,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 13,\n      \"HR\": 73.4,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.8,\n      \"SBP\": 131.9,\n      \"MAP\": 87.8,\n      \"DBP\": 65.7,\n      \"Resp\": 15.2,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 14,\n      \"HR\": 75.2,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.8,\n      \"SBP\": 128.0,\n      \"MAP\": 84.5,\n      \"DBP\": 62.5,\n      \"Resp\": 14.1,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 15,\n      \"HR\": 73.5,\n      \"O2Sat\": 98.2,\n      \"Temp\": 36.9,\n      \"SBP\": 128.5,\n      \"MAP\": 88.0,\n      \"DBP\": 66.3,\n      \"Resp\": 15.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 16,\n      \"HR\": 74.1,\n      \"O2Sat\": 97.7,\n      \"Temp\": 36.7,\n      \"SBP\": 126.9,\n      \"MAP\": 85.0,\n      \"DBP\": 64.8,\n      \"Resp\": 15.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 17,\n      \"HR\": 76.1,\n      \"O2Sat\": 98.0,\n      \"Temp\": 36.8,\n      \"SBP\": 130.4,\n      \"MAP\": 84.5,\n      \"DBP\": 64.9,\n      \"Resp\": 15.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 18,\n      \"HR\": 76.1,\n      \"O2Sat\": 98.3,\n      \"Temp\": 36.8,\n      \"SBP\": 126.6,\n      \"MAP\": 87.3,\n      \"DBP\": 63.6,\n      \"Resp\": 15.3,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 19,\n      \"HR\": 77.0,\n      \"O2Sat\": 97.9,\n      \"Temp\": 36.8,\n      \"SBP\": 131.1,\n      \"MAP\": 87.0,\n      \"DBP\": 62.9,\n      \"Resp\": 14.0,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 20,\n      \"HR\": 73.9,\n      \"O2Sat\": 98.4,\n      \"Temp\": 36.8,\n      \"SBP\": 126.2,\n      \"MAP\": 87.3,\n      \"DBP\": 66.1,\n      \"Resp\": 15.1,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 21,\n      \"HR\": 74.9,\n      \"O2Sat\": 98.0,\n      \"Temp\": 36.7,\n      \"SBP\": 125.3,\n      \"MAP\": 87.8,\n      \"DBP\": 64.7,\n      \"Resp\": 14.9,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 22,\n      \"HR\": 77.4,\n      \"O2Sat\": 97.9,\n      \"Temp\": 36.9,\n      \"SBP\": 130.1,\n      \"MAP\": 84.7,\n      \"DBP\": 63.1,\n      \"Resp\": 14.5,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 23,\n      \"HR\": 74.8,\n      \"O2Sat\": 98.1,\n      \"Temp\": 36.7,\n      \"SBP\": 127.6,\n      \"MAP\": 84.3,\n      \"DBP\": 65.7,\n      \"Resp\": 14.7,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 24,\n      \"HR\": 75.8,\n      \"O2Sat\": 98.1,\n      \"Temp\": 36.9,\n      \"SBP\": 127.5,\n      \"MAP\": 87.4,\n      \"DBP\": 64.0,\n      \"Resp\": 15.1,\n      \"Age\": 51,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: deteriorating_12h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-septic-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 85.1,\n      \"O2Sat\": 96.5,\n      \"Temp\": 37.0,\n      \"SBP\": 116.1,\n      \"MAP\": 77.1,\n      \"DBP\": 60.2,\n      \"Resp\": 16.3,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 88.8,\n      \"O2Sat\": 96.7,\n      \"Temp\": 37.2,\n      \"SBP\": 113.7,\n      \"MAP\": 76.9,\n      \"DBP\": 57.6,\n      \"Resp\": 18.7,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 91.2,\n      \"O2Sat\": 96.0,\n      \"Temp\": 37.3,\n      \"SBP\": 110.1,\n      \"MAP\": 75.8,\n      \"DBP\": 55.8,\n      \"Resp\": 19.3,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 1.8,\n      \"WBC\": 10.0,\n      \"Creatinine\": 1.3\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 97.8,\n      \"O2Sat\": 95.8,\n      \"Temp\": 37.5,\n      \"SBP\": 108.9,\n      \"MAP\": 72.5,\n      \"DBP\": 54.1,\n      \"Resp\": 20.7,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 100.4,\n      \"O2Sat\": 94.9,\n      \"Temp\": 37.7,\n      \"SBP\": 107.6,\n      \"MAP\": 71.1,\n      \"DBP\": 54.0,\n      \"Resp\": 22.2,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 103.6,\n      \"O2Sat\": 94.3,\n      \"Temp\": 38.0,\n      \"SBP\": 103.7,\n      \"MAP\": 66.6,\n      \"DBP\": 49.3,\n      \"Resp\": 22.3,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 106.7,\n      \"O2Sat\": 93.5,\n      \"Temp\": 38.0,\n      \"SBP\": 99.4,\n      \"MAP\": 67.0,\n      \"DBP\": 50.8,\n      \"Resp\": 22.9,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 113.2,\n      \"O2Sat\": 93.3,\n      \"Temp\": 38.1,\n      \"SBP\": 97.4,\n      \"MAP\": 65.6,\n      \"DBP\": 46.4,\n      \"Resp\": 25.5,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 115.9,\n      \"O2Sat\": 92.6,\n      \"Temp\": 38.5,\n      \"SBP\": 93.8,\n      \"MAP\": 60.2,\n      \"DBP\": 45.6,\n      \"Resp\": 25.8,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 3.7,\n      \"WBC\": 16.0,\n      \"Creatinine\": 2.0\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 119.5,\n      \"O2Sat\": 91.8,\n      \"Temp\": 38.5,\n      \"SBP\": 89.9,\n      \"MAP\": 57.4,\n      \"DBP\": 44.5,\n      \"Resp\": 26.7,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 11,\n      \"HR\": 122.2,\n      \"O2Sat\": 91.4,\n      \"Temp\": 38.8,\n      \"SBP\": 85.3,\n      \"MAP\": 55.4,\n      \"DBP\": 44.6,\n      \"Resp\": 28.5,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 12,\n      \"HR\": 129.9,\n      \"O2Sat\": 90.6,\n      \"Temp\": 38.9,\n      \"SBP\": 79.2,\n      \"MAP\": 56.1,\n      \"DBP\": 40.1,\n      \"Resp\": 28.3,\n      \"Age\": 72,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: deteriorating_24h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-septic-02\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 79.7,\n      \"O2Sat\": 98.4,\n      \"Temp\": 37.0,\n      \"SBP\": 120.6,\n      \"MAP\": 80.3,\n      \"DBP\": 62.7,\n      \"Resp\": 16.1,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 83.2,\n      \"O2Sat\": 97.2,\n      \"Temp\": 36.9,\n      \"SBP\": 121.2,\n      \"MAP\": 80.2,\n      \"DBP\": 58.3,\n      \"Resp\": 17.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 85.3,\n      \"O2Sat\": 97.6,\n      \"Temp\": 37.0,\n      \"SBP\": 120.3,\n      \"MAP\": 77.4,\n      \"DBP\": 60.5,\n      \"Resp\": 17.3,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 1.4,\n      \"WBC\": 10.0,\n      \"Creatinine\": 1.1\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 86.5,\n      \"O2Sat\": 97.0,\n      \"Temp\": 37.3,\n      \"SBP\": 114.9,\n      \"MAP\": 76.4,\n      \"DBP\": 58.2,\n      \"Resp\": 17.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 88.0,\n      \"O2Sat\": 96.3,\n      \"Temp\": 37.2,\n      \"SBP\": 112.6,\n      \"MAP\": 75.9,\n      \"DBP\": 56.4,\n      \"Resp\": 19.3,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 91.1,\n      \"O2Sat\": 96.3,\n      \"Temp\": 37.3,\n      \"SBP\": 111.5,\n      \"MAP\": 73.4,\n      \"DBP\": 55.2,\n      \"Resp\": 18.5,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 95.3,\n      \"O2Sat\": 96.0,\n      \"Temp\": 37.4,\n      \"SBP\": 110.4,\n      \"MAP\": 75.8,\n      \"DBP\": 53.7,\n      \"Resp\": 20.8,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 96.5,\n      \"O2Sat\": 95.6,\n      \"Temp\": 37.7,\n      \"SBP\": 108.0,\n      \"MAP\": 72.8,\n      \"DBP\": 55.1,\n      \"Resp\": 21.8,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 98.5,\n      \"O2Sat\": 95.5,\n      \"Temp\": 37.7,\n      \"SBP\": 107.5,\n      \"MAP\": 71.1,\n      \"DBP\": 52.7,\n      \"Resp\": 20.7,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 2.5,\n      \"WBC\": 13.2,\n      \"Creatinine\": 1.5\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 100.0,\n      \"O2Sat\": 94.4,\n      \"Temp\": 37.8,\n      \"SBP\": 103.3,\n      \"MAP\": 68.9,\n      \"DBP\": 50.7,\n      \"Resp\": 22.9,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 11,\n      \"HR\": 105.4,\n      \"O2Sat\": 94.7,\n      \"Temp\": 37.9,\n      \"SBP\": 101.3,\n      \"MAP\": 68.1,\n      \"DBP\": 51.3,\n      \"Resp\": 22.3,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 12,\n      \"HR\": 106.1,\n      \"O2Sat\": 93.9,\n      \"Temp\": 38.1,\n      \"SBP\": 103.8,\n      \"MAP\": 67.8,\n      \"DBP\": 49.5,\n      \"Resp\": 24.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 13,\n      \"HR\": 107.9,\n      \"O2Sat\": 93.7,\n      \"Temp\": 38.0,\n      \"SBP\": 98.3,\n      \"MAP\": 66.3,\n      \"DBP\": 49.5,\n      \"Resp\": 23.7,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 14,\n      \"HR\": 111.1,\n      \"O2Sat\": 93.0,\n      \"Temp\": 38.2,\n      \"SBP\": 94.7,\n      \"MAP\": 64.7,\n      \"DBP\": 46.7,\n      \"Resp\": 24.1,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 15,\n      \"HR\": 112.7,\n      \"O2Sat\": 92.9,\n      \"Temp\": 38.3,\n      \"SBP\": 95.4,\n      \"MAP\": 64.8,\n      \"DBP\": 48.2,\n      \"Resp\": 26.2,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 3.6,\n      \"WBC\": 16.3,\n      \"Creatinine\": 1.9\n    },\n    {\n      \"ICULOS\": 16,\n      \"HR\": 117.4,\n      \"O2Sat\": 92.7,\n      \"Temp\": 38.4,\n      \"SBP\": 96.2,\n      \"MAP\": 61.1,\n      \"DBP\": 47.5,\n      \"Resp\": 26.7,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 17,\n      \"HR\": 116.4,\n      \"O2Sat\": 92.8,\n      \"Temp\": 38.6,\n      \"SBP\": 92.2,\n      \"MAP\": 62.2,\n      \"DBP\": 46.9,\n      \"Resp\": 26.4,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 18,\n      \"HR\": 120.7,\n      \"O2Sat\": 92.1,\n      \"Temp\": 38.7,\n      \"SBP\": 91.3,\n      \"MAP\": 61.3,\n      \"DBP\": 45.1,\n      \"Resp\": 28.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 19,\n      \"HR\": 123.8,\n      \"O2Sat\": 91.9,\n      \"Temp\": 38.6,\n      \"SBP\": 84.8,\n      \"MAP\": 57.2,\n      \"DBP\": 43.2,\n      \"Resp\": 27.7,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 20,\n      \"HR\": 126.8,\n      \"O2Sat\": 91.4,\n      \"Temp\": 38.8,\n      \"SBP\": 86.4,\n      \"MAP\": 58.1,\n      \"DBP\": 42.8,\n      \"Resp\": 28.2,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 21,\n      \"HR\": 129.0,\n      \"O2Sat\": 91.3,\n      \"Temp\": 38.9,\n      \"SBP\": 84.0,\n      \"MAP\": 56.7,\n      \"DBP\": 40.1,\n      \"Resp\": 30.4,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 4.7,\n      \"WBC\": 19.4,\n      \"Creatinine\": 2.2\n    },\n    {\n      \"ICULOS\": 22,\n      \"HR\": 129.2,\n      \"O2Sat\": 90.3,\n      \"Temp\": 39.0,\n      \"SBP\": 83.2,\n      \"MAP\": 53.6,\n      \"DBP\": 41.9,\n      \"Resp\": 31.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 23,\n      \"HR\": 132.6,\n      \"O2Sat\": 90.2,\n      \"Temp\": 39.1,\n      \"SBP\": 81.0,\n      \"MAP\": 54.6,\n      \"DBP\": 40.4,\n      \"Resp\": 31.6,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 24,\n      \"HR\": 133.3,\n      \"O2Sat\": 89.6,\n      \"Temp\": 39.2,\n      \"SBP\": 79.5,\n      \"MAP\": 51.5,\n      \"DBP\": 39.3,\n      \"Resp\": 31.0,\n      \"Age\": 68,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: elderly_hypotensive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-elderly-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 93.2,\n      \"O2Sat\": 94.8,\n      \"Temp\": 37.2,\n      \"SBP\": 106.2,\n      \"MAP\": 71.1,\n      \"DBP\": 51.7,\n      \"Resp\": 20.0,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 95.7,\n      \"O2Sat\": 94.8,\n      \"Temp\": 37.2,\n      \"SBP\": 106.2,\n      \"MAP\": 68.4,\n      \"DBP\": 53.8,\n      \"Resp\": 21.2,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 94.8,\n      \"O2Sat\": 94.6,\n      \"Temp\": 37.4,\n      \"SBP\": 105.5,\n      \"MAP\": 68.6,\n      \"DBP\": 50.4,\n      \"Resp\": 20.1,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 2.0,\n      \"WBC\": 10.6,\n      \"Creatinine\": 1.2\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 99.4,\n      \"O2Sat\": 94.2,\n      \"Temp\": 37.4,\n      \"SBP\": 99.3,\n      \"MAP\": 68.1,\n      \"DBP\": 52.5,\n      \"Resp\": 20.3,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 99.8,\n      \"O2Sat\": 94.3,\n      \"Temp\": 37.5,\n      \"SBP\": 101.5,\n      \"MAP\": 66.1,\n      \"DBP\": 51.7,\n      \"Resp\": 21.4,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 97.5,\n      \"O2Sat\": 93.6,\n      \"Temp\": 37.5,\n      \"SBP\": 98.8,\n      \"MAP\": 65.6,\n      \"DBP\": 48.1,\n      \"Resp\": 21.5,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 99.6,\n      \"O2Sat\": 94.3,\n      \"Temp\": 37.4,\n      \"SBP\": 99.4,\n      \"MAP\": 67.0,\n      \"DBP\": 47.5,\n      \"Resp\": 23.0,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 102.0,\n      \"O2Sat\": 94.2,\n      \"Temp\": 37.5,\n      \"SBP\": 96.0,\n      \"MAP\": 64.4,\n      \"DBP\": 50.4,\n      \"Resp\": 22.6,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 101.5,\n      \"O2Sat\": 93.5,\n      \"Temp\": 37.6,\n      \"SBP\": 92.9,\n      \"MAP\": 62.5,\n      \"DBP\": 49.1,\n      \"Resp\": 22.4,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 2.4,\n      \"WBC\": 12.4,\n      \"Creatinine\": 1.7\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 104.7,\n      \"O2Sat\": 93.2,\n      \"Temp\": 37.6,\n      \"SBP\": 94.5,\n      \"MAP\": 62.0,\n      \"DBP\": 46.7,\n      \"Resp\": 24.1,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 11,\n      \"HR\": 105.4,\n      \"O2Sat\": 93.5,\n      \"Temp\": 37.8,\n      \"SBP\": 95.7,\n      \"MAP\": 64.2,\n      \"DBP\": 46.8,\n      \"Resp\": 24.0,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 12,\n      \"HR\": 102.9,\n      \"O2Sat\": 93.3,\n      \"Temp\": 37.8,\n      \"SBP\": 93.6,\n      \"MAP\": 62.3,\n      \"DBP\": 45.2,\n      \"Resp\": 23.0,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 13,\n      \"HR\": 107.3,\n      \"O2Sat\": 92.5,\n      \"Temp\": 37.8,\n      \"SBP\": 89.9,\n      \"MAP\": 60.1,\n      \"DBP\": 46.4,\n      \"Resp\": 25.2,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 14,\n      \"HR\": 105.5,\n      \"O2Sat\": 92.9,\n      \"Temp\": 37.8,\n      \"SBP\": 90.0,\n      \"MAP\": 59.7,\n      \"DBP\": 43.5,\n      \"Resp\": 23.9,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 15,\n      \"HR\": 106.2,\n      \"O2Sat\": 92.9,\n      \"Temp\": 37.9,\n      \"SBP\": 86.8,\n      \"MAP\": 60.9,\n      \"DBP\": 46.3,\n      \"Resp\": 24.8,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0,\n      \"Lactate\": 2.9,\n      \"WBC\": 14.1,\n      \"Creatinine\": 2.2\n    },\n    {\n      \"ICULOS\": 16,\n      \"HR\": 106.8,\n      \"O2Sat\": 92.0,\n      \"Temp\": 37.9,\n      \"SBP\": 86.4,\n      \"MAP\": 56.9,\n      \"DBP\": 42.6,\n      \"Resp\": 24.8,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 17,\n      \"HR\": 109.4,\n      \"O2Sat\": 92.6,\n      \"Temp\": 38.1,\n      \"SBP\": 85.7,\n      \"MAP\": 57.4,\n      \"DBP\": 43.2,\n      \"Resp\": 25.4,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 18,\n      \"HR\": 109.4,\n      \"O2Sat\": 91.6,\n      \"Temp\": 38.1,\n      \"SBP\": 87.8,\n      \"MAP\": 55.5,\n      \"DBP\": 42.5,\n      \"Resp\": 26.3,\n      \"Age\": 84,\n      \"Gender\": 1,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: young_fever",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-young-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 91.5,\n      \"O2Sat\": 97.7,\n      \"Temp\": 37.5,\n      \"SBP\": 123.5,\n      \"MAP\": 83.3,\n      \"DBP\": 62.3,\n      \"Resp\": 18.9,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 93.8,\n      \"O2Sat\": 98.4,\n      \"Temp\": 37.5,\n      \"SBP\": 120.7,\n      \"MAP\": 83.6,\n      \"DBP\": 63.4,\n      \"Resp\": 18.6,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 95.2,\n      \"O2Sat\": 97.5,\n      \"Temp\": 37.7,\n      \"SBP\": 124.7,\n      \"MAP\": 83.1,\n      \"DBP\": 62.5,\n      \"Resp\": 20.3,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 4,\n      \"HR\": 96.3,\n      \"O2Sat\": 97.6,\n      \"Temp\": 37.8,\n      \"SBP\": 120.8,\n      \"MAP\": 81.6,\n      \"DBP\": 62.1,\n      \"Resp\": 20.4,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 100.4,\n      \"O2Sat\": 98.3,\n      \"Temp\": 38.0,\n      \"SBP\": 119.5,\n      \"MAP\": 78.0,\n      \"DBP\": 60.7,\n      \"Resp\": 20.1,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 6,\n      \"HR\": 103.9,\n      \"O2Sat\": 98.1,\n      \"Temp\": 38.1,\n      \"SBP\": 115.5,\n      \"MAP\": 77.9,\n      \"DBP\": 59.4,\n      \"Resp\": 21.7,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 7,\n      \"HR\": 103.1,\n      \"O2Sat\": 97.6,\n      \"Temp\": 38.2,\n      \"SBP\": 116.8,\n      \"MAP\": 77.5,\n      \"DBP\": 57.1,\n      \"Resp\": 22.2,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 8,\n      \"HR\": 105.2,\n      \"O2Sat\": 97.8,\n      \"Temp\": 38.3,\n      \"SBP\": 117.6,\n      \"MAP\": 77.6,\n      \"DBP\": 59.0,\n      \"Resp\": 22.6,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 9,\n      \"HR\": 108.5,\n      \"O2Sat\": 97.7,\n      \"Temp\": 38.6,\n      \"SBP\": 114.7,\n      \"MAP\": 75.2,\n      \"DBP\": 54.8,\n      \"Resp\": 23.3,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    },\n    {\n      \"ICULOS\": 10,\n      \"HR\": 112.7,\n      \"O2Sat\": 97.9,\n      \"Temp\": 38.6,\n      \"SBP\": 113.0,\n      \"MAP\": 76.7,\n      \"DBP\": 54.9,\n      \"Resp\": 23.1,\n      \"Age\": 29,\n      \"Gender\": 0,\n      \"HospAdmTime\": -20.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: single_hour",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-new-admit\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 92,\n      \"Age\": 58,\n      \"Gender\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: sparse_vitals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-sparse-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 88\n    },\n    {\n      \"ICULOS\": 2\n    },\n    {\n      \"ICULOS\": 3,\n      \"HR\": 97,\n      \"Resp\": 21\n    },\n    {\n      \"ICULOS\": 4\n    },\n    {\n      \"ICULOS\": 5,\n      \"HR\": 104,\n      \"Temp\": 38.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "score: explicit_nulls",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"demo-nulls-01\",\n  \"hours\": [\n    {\n      \"ICULOS\": 1,\n      \"HR\": 80,\n      \"SBP\": null,\n      \"Lactate\": null,\n      \"Age\": 45,\n      \"Gender\": 0\n    },\n    {\n      \"ICULOS\": 2,\n      \"HR\": 83,\n      \"SBP\": 118,\n      \"Lactate\": 1.1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one probability per hour\", () => pm.expect(j.hours.length).to.be.above(0));",
+                  "pm.test(\"probabilities are in [0,1]\", () => j.hours.forEach(h => pm.expect(h.probability).to.be.within(0, 1)));",
+                  "pm.test(\"risk tier is valid\", () => j.hours.forEach(h => pm.expect([\"low\",\"watch\",\"alert\"]).to.include(h.risk_tier)));",
+                  "pm.test(\"disclaimer present\", () => pm.expect(j.disclaimer).to.be.a(\"string\"));",
+                  "console.log(j.patient_id, \"last p =\", j.hours[j.hours.length-1].probability, j.hours[j.hours.length-1].risk_tier);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. POST /predict (ward, latest hour per stay)",
+      "item": [
+        {
+          "name": "predict: ward of 8 stays",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-stable-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 77.3,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 121.4,\n          \"MAP\": 83.2,\n          \"DBP\": 61.5,\n          \"Resp\": 14.1,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 78.2,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.8,\n          \"SBP\": 121.2,\n          \"MAP\": 81.3,\n          \"DBP\": 61.6,\n          \"Resp\": 15.7,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 76.9,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 126.3,\n          \"MAP\": 83.1,\n          \"DBP\": 61.4,\n          \"Resp\": 16.0,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 76.7,\n          \"O2Sat\": 98.4,\n          \"Temp\": 36.8,\n          \"SBP\": 121.3,\n          \"MAP\": 81.2,\n          \"DBP\": 61.0,\n          \"Resp\": 15.6,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 77.5,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 122.5,\n          \"MAP\": 82.8,\n          \"DBP\": 59.9,\n          \"Resp\": 14.1,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 77.7,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.8,\n          \"SBP\": 122.0,\n          \"MAP\": 82.8,\n          \"DBP\": 61.4,\n          \"Resp\": 14.6,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 80.3,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.8,\n          \"SBP\": 123.4,\n          \"MAP\": 82.4,\n          \"DBP\": 63.0,\n          \"Resp\": 15.5,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 78.4,\n          \"O2Sat\": 98.5,\n          \"Temp\": 36.8,\n          \"SBP\": 122.2,\n          \"MAP\": 83.3,\n          \"DBP\": 60.0,\n          \"Resp\": 15.0,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 77.6,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 123.0,\n          \"MAP\": 83.6,\n          \"DBP\": 60.5,\n          \"Resp\": 15.4,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 80.0,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 124.4,\n          \"MAP\": 83.8,\n          \"DBP\": 61.1,\n          \"Resp\": 15.3,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 78.1,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 125.1,\n          \"MAP\": 83.1,\n          \"DBP\": 60.2,\n          \"Resp\": 14.8,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 80.7,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.9,\n          \"SBP\": 120.0,\n          \"MAP\": 80.2,\n          \"DBP\": 59.2,\n          \"Resp\": 15.5,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-stable-02\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 70.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 132.2,\n          \"MAP\": 85.4,\n          \"DBP\": 64.8,\n          \"Resp\": 14.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 73.7,\n          \"O2Sat\": 98.3,\n          \"Temp\": 36.8,\n          \"SBP\": 128.6,\n          \"MAP\": 86.7,\n          \"DBP\": 64.4,\n          \"Resp\": 14.8,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 74.2,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.6,\n          \"SBP\": 128.2,\n          \"MAP\": 85.9,\n          \"DBP\": 64.9,\n          \"Resp\": 14.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 71.6,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.7,\n          \"SBP\": 129.0,\n          \"MAP\": 87.2,\n          \"DBP\": 66.7,\n          \"Resp\": 14.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 72.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.8,\n          \"SBP\": 127.0,\n          \"MAP\": 88.5,\n          \"DBP\": 65.9,\n          \"Resp\": 14.9,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 74.1,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.7,\n          \"SBP\": 127.2,\n          \"MAP\": 87.3,\n          \"DBP\": 63.0,\n          \"Resp\": 13.4,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 71.9,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 126.8,\n          \"MAP\": 84.8,\n          \"DBP\": 63.3,\n          \"Resp\": 13.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 72.7,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.8,\n          \"SBP\": 130.1,\n          \"MAP\": 85.3,\n          \"DBP\": 63.7,\n          \"Resp\": 14.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 72.8,\n          \"O2Sat\": 97.6,\n          \"Temp\": 36.8,\n          \"SBP\": 132.3,\n          \"MAP\": 86.5,\n          \"DBP\": 64.6,\n          \"Resp\": 13.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 72.0,\n          \"O2Sat\": 97.8,\n          \"Temp\": 36.7,\n          \"SBP\": 131.2,\n          \"MAP\": 85.2,\n          \"DBP\": 62.7,\n          \"Resp\": 15.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 73.9,\n          \"O2Sat\": 97.6,\n          \"Temp\": 36.8,\n          \"SBP\": 126.3,\n          \"MAP\": 86.6,\n          \"DBP\": 66.5,\n          \"Resp\": 15.2,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 74.7,\n          \"O2Sat\": 97.8,\n          \"Temp\": 36.7,\n          \"SBP\": 127.0,\n          \"MAP\": 87.5,\n          \"DBP\": 64.7,\n          \"Resp\": 15.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 73.4,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 131.9,\n          \"MAP\": 87.8,\n          \"DBP\": 65.7,\n          \"Resp\": 15.2,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 75.2,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 128.0,\n          \"MAP\": 84.5,\n          \"DBP\": 62.5,\n          \"Resp\": 14.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 73.5,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 128.5,\n          \"MAP\": 88.0,\n          \"DBP\": 66.3,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 74.1,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 126.9,\n          \"MAP\": 85.0,\n          \"DBP\": 64.8,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 76.1,\n          \"O2Sat\": 98.0,\n          \"Temp\": 36.8,\n          \"SBP\": 130.4,\n          \"MAP\": 84.5,\n          \"DBP\": 64.9,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 76.1,\n          \"O2Sat\": 98.3,\n          \"Temp\": 36.8,\n          \"SBP\": 126.6,\n          \"MAP\": 87.3,\n          \"DBP\": 63.6,\n          \"Resp\": 15.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 19,\n          \"HR\": 77.0,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.8,\n          \"SBP\": 131.1,\n          \"MAP\": 87.0,\n          \"DBP\": 62.9,\n          \"Resp\": 14.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 20,\n          \"HR\": 73.9,\n          \"O2Sat\": 98.4,\n          \"Temp\": 36.8,\n          \"SBP\": 126.2,\n          \"MAP\": 87.3,\n          \"DBP\": 66.1,\n          \"Resp\": 15.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 21,\n          \"HR\": 74.9,\n          \"O2Sat\": 98.0,\n          \"Temp\": 36.7,\n          \"SBP\": 125.3,\n          \"MAP\": 87.8,\n          \"DBP\": 64.7,\n          \"Resp\": 14.9,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 22,\n          \"HR\": 77.4,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.9,\n          \"SBP\": 130.1,\n          \"MAP\": 84.7,\n          \"DBP\": 63.1,\n          \"Resp\": 14.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 23,\n          \"HR\": 74.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.7,\n          \"SBP\": 127.6,\n          \"MAP\": 84.3,\n          \"DBP\": 65.7,\n          \"Resp\": 14.7,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 24,\n          \"HR\": 75.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 127.5,\n          \"MAP\": 87.4,\n          \"DBP\": 64.0,\n          \"Resp\": 15.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-septic-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 85.1,\n          \"O2Sat\": 96.5,\n          \"Temp\": 37.0,\n          \"SBP\": 116.1,\n          \"MAP\": 77.1,\n          \"DBP\": 60.2,\n          \"Resp\": 16.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 88.8,\n          \"O2Sat\": 96.7,\n          \"Temp\": 37.2,\n          \"SBP\": 113.7,\n          \"MAP\": 76.9,\n          \"DBP\": 57.6,\n          \"Resp\": 18.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 91.2,\n          \"O2Sat\": 96.0,\n          \"Temp\": 37.3,\n          \"SBP\": 110.1,\n          \"MAP\": 75.8,\n          \"DBP\": 55.8,\n          \"Resp\": 19.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 1.8,\n          \"WBC\": 10.0,\n          \"Creatinine\": 1.3\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 97.8,\n          \"O2Sat\": 95.8,\n          \"Temp\": 37.5,\n          \"SBP\": 108.9,\n          \"MAP\": 72.5,\n          \"DBP\": 54.1,\n          \"Resp\": 20.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 100.4,\n          \"O2Sat\": 94.9,\n          \"Temp\": 37.7,\n          \"SBP\": 107.6,\n          \"MAP\": 71.1,\n          \"DBP\": 54.0,\n          \"Resp\": 22.2,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 103.6,\n          \"O2Sat\": 94.3,\n          \"Temp\": 38.0,\n          \"SBP\": 103.7,\n          \"MAP\": 66.6,\n          \"DBP\": 49.3,\n          \"Resp\": 22.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 106.7,\n          \"O2Sat\": 93.5,\n          \"Temp\": 38.0,\n          \"SBP\": 99.4,\n          \"MAP\": 67.0,\n          \"DBP\": 50.8,\n          \"Resp\": 22.9,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 113.2,\n          \"O2Sat\": 93.3,\n          \"Temp\": 38.1,\n          \"SBP\": 97.4,\n          \"MAP\": 65.6,\n          \"DBP\": 46.4,\n          \"Resp\": 25.5,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 115.9,\n          \"O2Sat\": 92.6,\n          \"Temp\": 38.5,\n          \"SBP\": 93.8,\n          \"MAP\": 60.2,\n          \"DBP\": 45.6,\n          \"Resp\": 25.8,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 3.7,\n          \"WBC\": 16.0,\n          \"Creatinine\": 2.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 119.5,\n          \"O2Sat\": 91.8,\n          \"Temp\": 38.5,\n          \"SBP\": 89.9,\n          \"MAP\": 57.4,\n          \"DBP\": 44.5,\n          \"Resp\": 26.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 122.2,\n          \"O2Sat\": 91.4,\n          \"Temp\": 38.8,\n          \"SBP\": 85.3,\n          \"MAP\": 55.4,\n          \"DBP\": 44.6,\n          \"Resp\": 28.5,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 129.9,\n          \"O2Sat\": 90.6,\n          \"Temp\": 38.9,\n          \"SBP\": 79.2,\n          \"MAP\": 56.1,\n          \"DBP\": 40.1,\n          \"Resp\": 28.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-septic-02\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 79.7,\n          \"O2Sat\": 98.4,\n          \"Temp\": 37.0,\n          \"SBP\": 120.6,\n          \"MAP\": 80.3,\n          \"DBP\": 62.7,\n          \"Resp\": 16.1,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 83.2,\n          \"O2Sat\": 97.2,\n          \"Temp\": 36.9,\n          \"SBP\": 121.2,\n          \"MAP\": 80.2,\n          \"DBP\": 58.3,\n          \"Resp\": 17.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 85.3,\n          \"O2Sat\": 97.6,\n          \"Temp\": 37.0,\n          \"SBP\": 120.3,\n          \"MAP\": 77.4,\n          \"DBP\": 60.5,\n          \"Resp\": 17.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 1.4,\n          \"WBC\": 10.0,\n          \"Creatinine\": 1.1\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 86.5,\n          \"O2Sat\": 97.0,\n          \"Temp\": 37.3,\n          \"SBP\": 114.9,\n          \"MAP\": 76.4,\n          \"DBP\": 58.2,\n          \"Resp\": 17.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 88.0,\n          \"O2Sat\": 96.3,\n          \"Temp\": 37.2,\n          \"SBP\": 112.6,\n          \"MAP\": 75.9,\n          \"DBP\": 56.4,\n          \"Resp\": 19.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 91.1,\n          \"O2Sat\": 96.3,\n          \"Temp\": 37.3,\n          \"SBP\": 111.5,\n          \"MAP\": 73.4,\n          \"DBP\": 55.2,\n          \"Resp\": 18.5,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 95.3,\n          \"O2Sat\": 96.0,\n          \"Temp\": 37.4,\n          \"SBP\": 110.4,\n          \"MAP\": 75.8,\n          \"DBP\": 53.7,\n          \"Resp\": 20.8,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 96.5,\n          \"O2Sat\": 95.6,\n          \"Temp\": 37.7,\n          \"SBP\": 108.0,\n          \"MAP\": 72.8,\n          \"DBP\": 55.1,\n          \"Resp\": 21.8,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 98.5,\n          \"O2Sat\": 95.5,\n          \"Temp\": 37.7,\n          \"SBP\": 107.5,\n          \"MAP\": 71.1,\n          \"DBP\": 52.7,\n          \"Resp\": 20.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.5,\n          \"WBC\": 13.2,\n          \"Creatinine\": 1.5\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 100.0,\n          \"O2Sat\": 94.4,\n          \"Temp\": 37.8,\n          \"SBP\": 103.3,\n          \"MAP\": 68.9,\n          \"DBP\": 50.7,\n          \"Resp\": 22.9,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 105.4,\n          \"O2Sat\": 94.7,\n          \"Temp\": 37.9,\n          \"SBP\": 101.3,\n          \"MAP\": 68.1,\n          \"DBP\": 51.3,\n          \"Resp\": 22.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 106.1,\n          \"O2Sat\": 93.9,\n          \"Temp\": 38.1,\n          \"SBP\": 103.8,\n          \"MAP\": 67.8,\n          \"DBP\": 49.5,\n          \"Resp\": 24.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 107.9,\n          \"O2Sat\": 93.7,\n          \"Temp\": 38.0,\n          \"SBP\": 98.3,\n          \"MAP\": 66.3,\n          \"DBP\": 49.5,\n          \"Resp\": 23.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 111.1,\n          \"O2Sat\": 93.0,\n          \"Temp\": 38.2,\n          \"SBP\": 94.7,\n          \"MAP\": 64.7,\n          \"DBP\": 46.7,\n          \"Resp\": 24.1,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 112.7,\n          \"O2Sat\": 92.9,\n          \"Temp\": 38.3,\n          \"SBP\": 95.4,\n          \"MAP\": 64.8,\n          \"DBP\": 48.2,\n          \"Resp\": 26.2,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 3.6,\n          \"WBC\": 16.3,\n          \"Creatinine\": 1.9\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 117.4,\n          \"O2Sat\": 92.7,\n          \"Temp\": 38.4,\n          \"SBP\": 96.2,\n          \"MAP\": 61.1,\n          \"DBP\": 47.5,\n          \"Resp\": 26.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 116.4,\n          \"O2Sat\": 92.8,\n          \"Temp\": 38.6,\n          \"SBP\": 92.2,\n          \"MAP\": 62.2,\n          \"DBP\": 46.9,\n          \"Resp\": 26.4,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 120.7,\n          \"O2Sat\": 92.1,\n          \"Temp\": 38.7,\n          \"SBP\": 91.3,\n          \"MAP\": 61.3,\n          \"DBP\": 45.1,\n          \"Resp\": 28.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 19,\n          \"HR\": 123.8,\n          \"O2Sat\": 91.9,\n          \"Temp\": 38.6,\n          \"SBP\": 84.8,\n          \"MAP\": 57.2,\n          \"DBP\": 43.2,\n          \"Resp\": 27.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 20,\n          \"HR\": 126.8,\n          \"O2Sat\": 91.4,\n          \"Temp\": 38.8,\n          \"SBP\": 86.4,\n          \"MAP\": 58.1,\n          \"DBP\": 42.8,\n          \"Resp\": 28.2,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 21,\n          \"HR\": 129.0,\n          \"O2Sat\": 91.3,\n          \"Temp\": 38.9,\n          \"SBP\": 84.0,\n          \"MAP\": 56.7,\n          \"DBP\": 40.1,\n          \"Resp\": 30.4,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 4.7,\n          \"WBC\": 19.4,\n          \"Creatinine\": 2.2\n        },\n        {\n          \"ICULOS\": 22,\n          \"HR\": 129.2,\n          \"O2Sat\": 90.3,\n          \"Temp\": 39.0,\n          \"SBP\": 83.2,\n          \"MAP\": 53.6,\n          \"DBP\": 41.9,\n          \"Resp\": 31.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 23,\n          \"HR\": 132.6,\n          \"O2Sat\": 90.2,\n          \"Temp\": 39.1,\n          \"SBP\": 81.0,\n          \"MAP\": 54.6,\n          \"DBP\": 40.4,\n          \"Resp\": 31.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 24,\n          \"HR\": 133.3,\n          \"O2Sat\": 89.6,\n          \"Temp\": 39.2,\n          \"SBP\": 79.5,\n          \"MAP\": 51.5,\n          \"DBP\": 39.3,\n          \"Resp\": 31.0,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-elderly-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 93.2,\n          \"O2Sat\": 94.8,\n          \"Temp\": 37.2,\n          \"SBP\": 106.2,\n          \"MAP\": 71.1,\n          \"DBP\": 51.7,\n          \"Resp\": 20.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 95.7,\n          \"O2Sat\": 94.8,\n          \"Temp\": 37.2,\n          \"SBP\": 106.2,\n          \"MAP\": 68.4,\n          \"DBP\": 53.8,\n          \"Resp\": 21.2,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 94.8,\n          \"O2Sat\": 94.6,\n          \"Temp\": 37.4,\n          \"SBP\": 105.5,\n          \"MAP\": 68.6,\n          \"DBP\": 50.4,\n          \"Resp\": 20.1,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.0,\n          \"WBC\": 10.6,\n          \"Creatinine\": 1.2\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 99.4,\n          \"O2Sat\": 94.2,\n          \"Temp\": 37.4,\n          \"SBP\": 99.3,\n          \"MAP\": 68.1,\n          \"DBP\": 52.5,\n          \"Resp\": 20.3,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 99.8,\n          \"O2Sat\": 94.3,\n          \"Temp\": 37.5,\n          \"SBP\": 101.5,\n          \"MAP\": 66.1,\n          \"DBP\": 51.7,\n          \"Resp\": 21.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 97.5,\n          \"O2Sat\": 93.6,\n          \"Temp\": 37.5,\n          \"SBP\": 98.8,\n          \"MAP\": 65.6,\n          \"DBP\": 48.1,\n          \"Resp\": 21.5,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 99.6,\n          \"O2Sat\": 94.3,\n          \"Temp\": 37.4,\n          \"SBP\": 99.4,\n          \"MAP\": 67.0,\n          \"DBP\": 47.5,\n          \"Resp\": 23.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 102.0,\n          \"O2Sat\": 94.2,\n          \"Temp\": 37.5,\n          \"SBP\": 96.0,\n          \"MAP\": 64.4,\n          \"DBP\": 50.4,\n          \"Resp\": 22.6,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 101.5,\n          \"O2Sat\": 93.5,\n          \"Temp\": 37.6,\n          \"SBP\": 92.9,\n          \"MAP\": 62.5,\n          \"DBP\": 49.1,\n          \"Resp\": 22.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.4,\n          \"WBC\": 12.4,\n          \"Creatinine\": 1.7\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 104.7,\n          \"O2Sat\": 93.2,\n          \"Temp\": 37.6,\n          \"SBP\": 94.5,\n          \"MAP\": 62.0,\n          \"DBP\": 46.7,\n          \"Resp\": 24.1,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 105.4,\n          \"O2Sat\": 93.5,\n          \"Temp\": 37.8,\n          \"SBP\": 95.7,\n          \"MAP\": 64.2,\n          \"DBP\": 46.8,\n          \"Resp\": 24.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 102.9,\n          \"O2Sat\": 93.3,\n          \"Temp\": 37.8,\n          \"SBP\": 93.6,\n          \"MAP\": 62.3,\n          \"DBP\": 45.2,\n          \"Resp\": 23.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 107.3,\n          \"O2Sat\": 92.5,\n          \"Temp\": 37.8,\n          \"SBP\": 89.9,\n          \"MAP\": 60.1,\n          \"DBP\": 46.4,\n          \"Resp\": 25.2,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 105.5,\n          \"O2Sat\": 92.9,\n          \"Temp\": 37.8,\n          \"SBP\": 90.0,\n          \"MAP\": 59.7,\n          \"DBP\": 43.5,\n          \"Resp\": 23.9,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 106.2,\n          \"O2Sat\": 92.9,\n          \"Temp\": 37.9,\n          \"SBP\": 86.8,\n          \"MAP\": 60.9,\n          \"DBP\": 46.3,\n          \"Resp\": 24.8,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.9,\n          \"WBC\": 14.1,\n          \"Creatinine\": 2.2\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 106.8,\n          \"O2Sat\": 92.0,\n          \"Temp\": 37.9,\n          \"SBP\": 86.4,\n          \"MAP\": 56.9,\n          \"DBP\": 42.6,\n          \"Resp\": 24.8,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 109.4,\n          \"O2Sat\": 92.6,\n          \"Temp\": 38.1,\n          \"SBP\": 85.7,\n          \"MAP\": 57.4,\n          \"DBP\": 43.2,\n          \"Resp\": 25.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 109.4,\n          \"O2Sat\": 91.6,\n          \"Temp\": 38.1,\n          \"SBP\": 87.8,\n          \"MAP\": 55.5,\n          \"DBP\": 42.5,\n          \"Resp\": 26.3,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-young-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 91.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 37.5,\n          \"SBP\": 123.5,\n          \"MAP\": 83.3,\n          \"DBP\": 62.3,\n          \"Resp\": 18.9,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 93.8,\n          \"O2Sat\": 98.4,\n          \"Temp\": 37.5,\n          \"SBP\": 120.7,\n          \"MAP\": 83.6,\n          \"DBP\": 63.4,\n          \"Resp\": 18.6,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 95.2,\n          \"O2Sat\": 97.5,\n          \"Temp\": 37.7,\n          \"SBP\": 124.7,\n          \"MAP\": 83.1,\n          \"DBP\": 62.5,\n          \"Resp\": 20.3,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 96.3,\n          \"O2Sat\": 97.6,\n          \"Temp\": 37.8,\n          \"SBP\": 120.8,\n          \"MAP\": 81.6,\n          \"DBP\": 62.1,\n          \"Resp\": 20.4,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 100.4,\n          \"O2Sat\": 98.3,\n          \"Temp\": 38.0,\n          \"SBP\": 119.5,\n          \"MAP\": 78.0,\n          \"DBP\": 60.7,\n          \"Resp\": 20.1,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 103.9,\n          \"O2Sat\": 98.1,\n          \"Temp\": 38.1,\n          \"SBP\": 115.5,\n          \"MAP\": 77.9,\n          \"DBP\": 59.4,\n          \"Resp\": 21.7,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 103.1,\n          \"O2Sat\": 97.6,\n          \"Temp\": 38.2,\n          \"SBP\": 116.8,\n          \"MAP\": 77.5,\n          \"DBP\": 57.1,\n          \"Resp\": 22.2,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 105.2,\n          \"O2Sat\": 97.8,\n          \"Temp\": 38.3,\n          \"SBP\": 117.6,\n          \"MAP\": 77.6,\n          \"DBP\": 59.0,\n          \"Resp\": 22.6,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 108.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 38.6,\n          \"SBP\": 114.7,\n          \"MAP\": 75.2,\n          \"DBP\": 54.8,\n          \"Resp\": 23.3,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 112.7,\n          \"O2Sat\": 97.9,\n          \"Temp\": 38.6,\n          \"SBP\": 113.0,\n          \"MAP\": 76.7,\n          \"DBP\": 54.9,\n          \"Resp\": 23.1,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-new-admit\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 92,\n          \"Age\": 58,\n          \"Gender\": 1\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"demo-sparse-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 88\n        },\n        {\n          \"ICULOS\": 2\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 97,\n          \"Resp\": 21\n        },\n        {\n          \"ICULOS\": 4\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 104,\n          \"Temp\": 38.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: stable_12h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-stable-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 77.3,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 121.4,\n          \"MAP\": 83.2,\n          \"DBP\": 61.5,\n          \"Resp\": 14.1,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 78.2,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.8,\n          \"SBP\": 121.2,\n          \"MAP\": 81.3,\n          \"DBP\": 61.6,\n          \"Resp\": 15.7,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 76.9,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 126.3,\n          \"MAP\": 83.1,\n          \"DBP\": 61.4,\n          \"Resp\": 16.0,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 76.7,\n          \"O2Sat\": 98.4,\n          \"Temp\": 36.8,\n          \"SBP\": 121.3,\n          \"MAP\": 81.2,\n          \"DBP\": 61.0,\n          \"Resp\": 15.6,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 77.5,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 122.5,\n          \"MAP\": 82.8,\n          \"DBP\": 59.9,\n          \"Resp\": 14.1,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 77.7,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.8,\n          \"SBP\": 122.0,\n          \"MAP\": 82.8,\n          \"DBP\": 61.4,\n          \"Resp\": 14.6,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 80.3,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.8,\n          \"SBP\": 123.4,\n          \"MAP\": 82.4,\n          \"DBP\": 63.0,\n          \"Resp\": 15.5,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 78.4,\n          \"O2Sat\": 98.5,\n          \"Temp\": 36.8,\n          \"SBP\": 122.2,\n          \"MAP\": 83.3,\n          \"DBP\": 60.0,\n          \"Resp\": 15.0,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 77.6,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 123.0,\n          \"MAP\": 83.6,\n          \"DBP\": 60.5,\n          \"Resp\": 15.4,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 80.0,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 124.4,\n          \"MAP\": 83.8,\n          \"DBP\": 61.1,\n          \"Resp\": 15.3,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 78.1,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 125.1,\n          \"MAP\": 83.1,\n          \"DBP\": 60.2,\n          \"Resp\": 14.8,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 80.7,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.9,\n          \"SBP\": 120.0,\n          \"MAP\": 80.2,\n          \"DBP\": 59.2,\n          \"Resp\": 15.5,\n          \"Age\": 64,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: stable_24h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-stable-02\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 70.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 132.2,\n          \"MAP\": 85.4,\n          \"DBP\": 64.8,\n          \"Resp\": 14.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 73.7,\n          \"O2Sat\": 98.3,\n          \"Temp\": 36.8,\n          \"SBP\": 128.6,\n          \"MAP\": 86.7,\n          \"DBP\": 64.4,\n          \"Resp\": 14.8,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 74.2,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.6,\n          \"SBP\": 128.2,\n          \"MAP\": 85.9,\n          \"DBP\": 64.9,\n          \"Resp\": 14.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 71.6,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.7,\n          \"SBP\": 129.0,\n          \"MAP\": 87.2,\n          \"DBP\": 66.7,\n          \"Resp\": 14.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 72.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.8,\n          \"SBP\": 127.0,\n          \"MAP\": 88.5,\n          \"DBP\": 65.9,\n          \"Resp\": 14.9,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 74.1,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.7,\n          \"SBP\": 127.2,\n          \"MAP\": 87.3,\n          \"DBP\": 63.0,\n          \"Resp\": 13.4,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 71.9,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 126.8,\n          \"MAP\": 84.8,\n          \"DBP\": 63.3,\n          \"Resp\": 13.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 72.7,\n          \"O2Sat\": 97.5,\n          \"Temp\": 36.8,\n          \"SBP\": 130.1,\n          \"MAP\": 85.3,\n          \"DBP\": 63.7,\n          \"Resp\": 14.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 72.8,\n          \"O2Sat\": 97.6,\n          \"Temp\": 36.8,\n          \"SBP\": 132.3,\n          \"MAP\": 86.5,\n          \"DBP\": 64.6,\n          \"Resp\": 13.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 72.0,\n          \"O2Sat\": 97.8,\n          \"Temp\": 36.7,\n          \"SBP\": 131.2,\n          \"MAP\": 85.2,\n          \"DBP\": 62.7,\n          \"Resp\": 15.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 73.9,\n          \"O2Sat\": 97.6,\n          \"Temp\": 36.8,\n          \"SBP\": 126.3,\n          \"MAP\": 86.6,\n          \"DBP\": 66.5,\n          \"Resp\": 15.2,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 74.7,\n          \"O2Sat\": 97.8,\n          \"Temp\": 36.7,\n          \"SBP\": 127.0,\n          \"MAP\": 87.5,\n          \"DBP\": 64.7,\n          \"Resp\": 15.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 73.4,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 131.9,\n          \"MAP\": 87.8,\n          \"DBP\": 65.7,\n          \"Resp\": 15.2,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 75.2,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.8,\n          \"SBP\": 128.0,\n          \"MAP\": 84.5,\n          \"DBP\": 62.5,\n          \"Resp\": 14.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 73.5,\n          \"O2Sat\": 98.2,\n          \"Temp\": 36.9,\n          \"SBP\": 128.5,\n          \"MAP\": 88.0,\n          \"DBP\": 66.3,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 74.1,\n          \"O2Sat\": 97.7,\n          \"Temp\": 36.7,\n          \"SBP\": 126.9,\n          \"MAP\": 85.0,\n          \"DBP\": 64.8,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 76.1,\n          \"O2Sat\": 98.0,\n          \"Temp\": 36.8,\n          \"SBP\": 130.4,\n          \"MAP\": 84.5,\n          \"DBP\": 64.9,\n          \"Resp\": 15.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 76.1,\n          \"O2Sat\": 98.3,\n          \"Temp\": 36.8,\n          \"SBP\": 126.6,\n          \"MAP\": 87.3,\n          \"DBP\": 63.6,\n          \"Resp\": 15.3,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 19,\n          \"HR\": 77.0,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.8,\n          \"SBP\": 131.1,\n          \"MAP\": 87.0,\n          \"DBP\": 62.9,\n          \"Resp\": 14.0,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 20,\n          \"HR\": 73.9,\n          \"O2Sat\": 98.4,\n          \"Temp\": 36.8,\n          \"SBP\": 126.2,\n          \"MAP\": 87.3,\n          \"DBP\": 66.1,\n          \"Resp\": 15.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 21,\n          \"HR\": 74.9,\n          \"O2Sat\": 98.0,\n          \"Temp\": 36.7,\n          \"SBP\": 125.3,\n          \"MAP\": 87.8,\n          \"DBP\": 64.7,\n          \"Resp\": 14.9,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 22,\n          \"HR\": 77.4,\n          \"O2Sat\": 97.9,\n          \"Temp\": 36.9,\n          \"SBP\": 130.1,\n          \"MAP\": 84.7,\n          \"DBP\": 63.1,\n          \"Resp\": 14.5,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 23,\n          \"HR\": 74.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.7,\n          \"SBP\": 127.6,\n          \"MAP\": 84.3,\n          \"DBP\": 65.7,\n          \"Resp\": 14.7,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 24,\n          \"HR\": 75.8,\n          \"O2Sat\": 98.1,\n          \"Temp\": 36.9,\n          \"SBP\": 127.5,\n          \"MAP\": 87.4,\n          \"DBP\": 64.0,\n          \"Resp\": 15.1,\n          \"Age\": 51,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: deteriorating_12h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-septic-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 85.1,\n          \"O2Sat\": 96.5,\n          \"Temp\": 37.0,\n          \"SBP\": 116.1,\n          \"MAP\": 77.1,\n          \"DBP\": 60.2,\n          \"Resp\": 16.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 88.8,\n          \"O2Sat\": 96.7,\n          \"Temp\": 37.2,\n          \"SBP\": 113.7,\n          \"MAP\": 76.9,\n          \"DBP\": 57.6,\n          \"Resp\": 18.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 91.2,\n          \"O2Sat\": 96.0,\n          \"Temp\": 37.3,\n          \"SBP\": 110.1,\n          \"MAP\": 75.8,\n          \"DBP\": 55.8,\n          \"Resp\": 19.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 1.8,\n          \"WBC\": 10.0,\n          \"Creatinine\": 1.3\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 97.8,\n          \"O2Sat\": 95.8,\n          \"Temp\": 37.5,\n          \"SBP\": 108.9,\n          \"MAP\": 72.5,\n          \"DBP\": 54.1,\n          \"Resp\": 20.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 100.4,\n          \"O2Sat\": 94.9,\n          \"Temp\": 37.7,\n          \"SBP\": 107.6,\n          \"MAP\": 71.1,\n          \"DBP\": 54.0,\n          \"Resp\": 22.2,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 103.6,\n          \"O2Sat\": 94.3,\n          \"Temp\": 38.0,\n          \"SBP\": 103.7,\n          \"MAP\": 66.6,\n          \"DBP\": 49.3,\n          \"Resp\": 22.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 106.7,\n          \"O2Sat\": 93.5,\n          \"Temp\": 38.0,\n          \"SBP\": 99.4,\n          \"MAP\": 67.0,\n          \"DBP\": 50.8,\n          \"Resp\": 22.9,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 113.2,\n          \"O2Sat\": 93.3,\n          \"Temp\": 38.1,\n          \"SBP\": 97.4,\n          \"MAP\": 65.6,\n          \"DBP\": 46.4,\n          \"Resp\": 25.5,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 115.9,\n          \"O2Sat\": 92.6,\n          \"Temp\": 38.5,\n          \"SBP\": 93.8,\n          \"MAP\": 60.2,\n          \"DBP\": 45.6,\n          \"Resp\": 25.8,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 3.7,\n          \"WBC\": 16.0,\n          \"Creatinine\": 2.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 119.5,\n          \"O2Sat\": 91.8,\n          \"Temp\": 38.5,\n          \"SBP\": 89.9,\n          \"MAP\": 57.4,\n          \"DBP\": 44.5,\n          \"Resp\": 26.7,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 122.2,\n          \"O2Sat\": 91.4,\n          \"Temp\": 38.8,\n          \"SBP\": 85.3,\n          \"MAP\": 55.4,\n          \"DBP\": 44.6,\n          \"Resp\": 28.5,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 129.9,\n          \"O2Sat\": 90.6,\n          \"Temp\": 38.9,\n          \"SBP\": 79.2,\n          \"MAP\": 56.1,\n          \"DBP\": 40.1,\n          \"Resp\": 28.3,\n          \"Age\": 72,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: deteriorating_24h",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-septic-02\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 79.7,\n          \"O2Sat\": 98.4,\n          \"Temp\": 37.0,\n          \"SBP\": 120.6,\n          \"MAP\": 80.3,\n          \"DBP\": 62.7,\n          \"Resp\": 16.1,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 83.2,\n          \"O2Sat\": 97.2,\n          \"Temp\": 36.9,\n          \"SBP\": 121.2,\n          \"MAP\": 80.2,\n          \"DBP\": 58.3,\n          \"Resp\": 17.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 85.3,\n          \"O2Sat\": 97.6,\n          \"Temp\": 37.0,\n          \"SBP\": 120.3,\n          \"MAP\": 77.4,\n          \"DBP\": 60.5,\n          \"Resp\": 17.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 1.4,\n          \"WBC\": 10.0,\n          \"Creatinine\": 1.1\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 86.5,\n          \"O2Sat\": 97.0,\n          \"Temp\": 37.3,\n          \"SBP\": 114.9,\n          \"MAP\": 76.4,\n          \"DBP\": 58.2,\n          \"Resp\": 17.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 88.0,\n          \"O2Sat\": 96.3,\n          \"Temp\": 37.2,\n          \"SBP\": 112.6,\n          \"MAP\": 75.9,\n          \"DBP\": 56.4,\n          \"Resp\": 19.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 91.1,\n          \"O2Sat\": 96.3,\n          \"Temp\": 37.3,\n          \"SBP\": 111.5,\n          \"MAP\": 73.4,\n          \"DBP\": 55.2,\n          \"Resp\": 18.5,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 95.3,\n          \"O2Sat\": 96.0,\n          \"Temp\": 37.4,\n          \"SBP\": 110.4,\n          \"MAP\": 75.8,\n          \"DBP\": 53.7,\n          \"Resp\": 20.8,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 96.5,\n          \"O2Sat\": 95.6,\n          \"Temp\": 37.7,\n          \"SBP\": 108.0,\n          \"MAP\": 72.8,\n          \"DBP\": 55.1,\n          \"Resp\": 21.8,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 98.5,\n          \"O2Sat\": 95.5,\n          \"Temp\": 37.7,\n          \"SBP\": 107.5,\n          \"MAP\": 71.1,\n          \"DBP\": 52.7,\n          \"Resp\": 20.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.5,\n          \"WBC\": 13.2,\n          \"Creatinine\": 1.5\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 100.0,\n          \"O2Sat\": 94.4,\n          \"Temp\": 37.8,\n          \"SBP\": 103.3,\n          \"MAP\": 68.9,\n          \"DBP\": 50.7,\n          \"Resp\": 22.9,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 105.4,\n          \"O2Sat\": 94.7,\n          \"Temp\": 37.9,\n          \"SBP\": 101.3,\n          \"MAP\": 68.1,\n          \"DBP\": 51.3,\n          \"Resp\": 22.3,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 106.1,\n          \"O2Sat\": 93.9,\n          \"Temp\": 38.1,\n          \"SBP\": 103.8,\n          \"MAP\": 67.8,\n          \"DBP\": 49.5,\n          \"Resp\": 24.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 107.9,\n          \"O2Sat\": 93.7,\n          \"Temp\": 38.0,\n          \"SBP\": 98.3,\n          \"MAP\": 66.3,\n          \"DBP\": 49.5,\n          \"Resp\": 23.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 111.1,\n          \"O2Sat\": 93.0,\n          \"Temp\": 38.2,\n          \"SBP\": 94.7,\n          \"MAP\": 64.7,\n          \"DBP\": 46.7,\n          \"Resp\": 24.1,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 112.7,\n          \"O2Sat\": 92.9,\n          \"Temp\": 38.3,\n          \"SBP\": 95.4,\n          \"MAP\": 64.8,\n          \"DBP\": 48.2,\n          \"Resp\": 26.2,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 3.6,\n          \"WBC\": 16.3,\n          \"Creatinine\": 1.9\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 117.4,\n          \"O2Sat\": 92.7,\n          \"Temp\": 38.4,\n          \"SBP\": 96.2,\n          \"MAP\": 61.1,\n          \"DBP\": 47.5,\n          \"Resp\": 26.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 116.4,\n          \"O2Sat\": 92.8,\n          \"Temp\": 38.6,\n          \"SBP\": 92.2,\n          \"MAP\": 62.2,\n          \"DBP\": 46.9,\n          \"Resp\": 26.4,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 120.7,\n          \"O2Sat\": 92.1,\n          \"Temp\": 38.7,\n          \"SBP\": 91.3,\n          \"MAP\": 61.3,\n          \"DBP\": 45.1,\n          \"Resp\": 28.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 19,\n          \"HR\": 123.8,\n          \"O2Sat\": 91.9,\n          \"Temp\": 38.6,\n          \"SBP\": 84.8,\n          \"MAP\": 57.2,\n          \"DBP\": 43.2,\n          \"Resp\": 27.7,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 20,\n          \"HR\": 126.8,\n          \"O2Sat\": 91.4,\n          \"Temp\": 38.8,\n          \"SBP\": 86.4,\n          \"MAP\": 58.1,\n          \"DBP\": 42.8,\n          \"Resp\": 28.2,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 21,\n          \"HR\": 129.0,\n          \"O2Sat\": 91.3,\n          \"Temp\": 38.9,\n          \"SBP\": 84.0,\n          \"MAP\": 56.7,\n          \"DBP\": 40.1,\n          \"Resp\": 30.4,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 4.7,\n          \"WBC\": 19.4,\n          \"Creatinine\": 2.2\n        },\n        {\n          \"ICULOS\": 22,\n          \"HR\": 129.2,\n          \"O2Sat\": 90.3,\n          \"Temp\": 39.0,\n          \"SBP\": 83.2,\n          \"MAP\": 53.6,\n          \"DBP\": 41.9,\n          \"Resp\": 31.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 23,\n          \"HR\": 132.6,\n          \"O2Sat\": 90.2,\n          \"Temp\": 39.1,\n          \"SBP\": 81.0,\n          \"MAP\": 54.6,\n          \"DBP\": 40.4,\n          \"Resp\": 31.6,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 24,\n          \"HR\": 133.3,\n          \"O2Sat\": 89.6,\n          \"Temp\": 39.2,\n          \"SBP\": 79.5,\n          \"MAP\": 51.5,\n          \"DBP\": 39.3,\n          \"Resp\": 31.0,\n          \"Age\": 68,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: elderly_hypotensive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-elderly-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 93.2,\n          \"O2Sat\": 94.8,\n          \"Temp\": 37.2,\n          \"SBP\": 106.2,\n          \"MAP\": 71.1,\n          \"DBP\": 51.7,\n          \"Resp\": 20.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 95.7,\n          \"O2Sat\": 94.8,\n          \"Temp\": 37.2,\n          \"SBP\": 106.2,\n          \"MAP\": 68.4,\n          \"DBP\": 53.8,\n          \"Resp\": 21.2,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 94.8,\n          \"O2Sat\": 94.6,\n          \"Temp\": 37.4,\n          \"SBP\": 105.5,\n          \"MAP\": 68.6,\n          \"DBP\": 50.4,\n          \"Resp\": 20.1,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.0,\n          \"WBC\": 10.6,\n          \"Creatinine\": 1.2\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 99.4,\n          \"O2Sat\": 94.2,\n          \"Temp\": 37.4,\n          \"SBP\": 99.3,\n          \"MAP\": 68.1,\n          \"DBP\": 52.5,\n          \"Resp\": 20.3,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 99.8,\n          \"O2Sat\": 94.3,\n          \"Temp\": 37.5,\n          \"SBP\": 101.5,\n          \"MAP\": 66.1,\n          \"DBP\": 51.7,\n          \"Resp\": 21.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 97.5,\n          \"O2Sat\": 93.6,\n          \"Temp\": 37.5,\n          \"SBP\": 98.8,\n          \"MAP\": 65.6,\n          \"DBP\": 48.1,\n          \"Resp\": 21.5,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 99.6,\n          \"O2Sat\": 94.3,\n          \"Temp\": 37.4,\n          \"SBP\": 99.4,\n          \"MAP\": 67.0,\n          \"DBP\": 47.5,\n          \"Resp\": 23.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 102.0,\n          \"O2Sat\": 94.2,\n          \"Temp\": 37.5,\n          \"SBP\": 96.0,\n          \"MAP\": 64.4,\n          \"DBP\": 50.4,\n          \"Resp\": 22.6,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 101.5,\n          \"O2Sat\": 93.5,\n          \"Temp\": 37.6,\n          \"SBP\": 92.9,\n          \"MAP\": 62.5,\n          \"DBP\": 49.1,\n          \"Resp\": 22.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.4,\n          \"WBC\": 12.4,\n          \"Creatinine\": 1.7\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 104.7,\n          \"O2Sat\": 93.2,\n          \"Temp\": 37.6,\n          \"SBP\": 94.5,\n          \"MAP\": 62.0,\n          \"DBP\": 46.7,\n          \"Resp\": 24.1,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 11,\n          \"HR\": 105.4,\n          \"O2Sat\": 93.5,\n          \"Temp\": 37.8,\n          \"SBP\": 95.7,\n          \"MAP\": 64.2,\n          \"DBP\": 46.8,\n          \"Resp\": 24.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 12,\n          \"HR\": 102.9,\n          \"O2Sat\": 93.3,\n          \"Temp\": 37.8,\n          \"SBP\": 93.6,\n          \"MAP\": 62.3,\n          \"DBP\": 45.2,\n          \"Resp\": 23.0,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 13,\n          \"HR\": 107.3,\n          \"O2Sat\": 92.5,\n          \"Temp\": 37.8,\n          \"SBP\": 89.9,\n          \"MAP\": 60.1,\n          \"DBP\": 46.4,\n          \"Resp\": 25.2,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 14,\n          \"HR\": 105.5,\n          \"O2Sat\": 92.9,\n          \"Temp\": 37.8,\n          \"SBP\": 90.0,\n          \"MAP\": 59.7,\n          \"DBP\": 43.5,\n          \"Resp\": 23.9,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 15,\n          \"HR\": 106.2,\n          \"O2Sat\": 92.9,\n          \"Temp\": 37.9,\n          \"SBP\": 86.8,\n          \"MAP\": 60.9,\n          \"DBP\": 46.3,\n          \"Resp\": 24.8,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0,\n          \"Lactate\": 2.9,\n          \"WBC\": 14.1,\n          \"Creatinine\": 2.2\n        },\n        {\n          \"ICULOS\": 16,\n          \"HR\": 106.8,\n          \"O2Sat\": 92.0,\n          \"Temp\": 37.9,\n          \"SBP\": 86.4,\n          \"MAP\": 56.9,\n          \"DBP\": 42.6,\n          \"Resp\": 24.8,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 17,\n          \"HR\": 109.4,\n          \"O2Sat\": 92.6,\n          \"Temp\": 38.1,\n          \"SBP\": 85.7,\n          \"MAP\": 57.4,\n          \"DBP\": 43.2,\n          \"Resp\": 25.4,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 18,\n          \"HR\": 109.4,\n          \"O2Sat\": 91.6,\n          \"Temp\": 38.1,\n          \"SBP\": 87.8,\n          \"MAP\": 55.5,\n          \"DBP\": 42.5,\n          \"Resp\": 26.3,\n          \"Age\": 84,\n          \"Gender\": 1,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: young_fever",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-young-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 91.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 37.5,\n          \"SBP\": 123.5,\n          \"MAP\": 83.3,\n          \"DBP\": 62.3,\n          \"Resp\": 18.9,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 93.8,\n          \"O2Sat\": 98.4,\n          \"Temp\": 37.5,\n          \"SBP\": 120.7,\n          \"MAP\": 83.6,\n          \"DBP\": 63.4,\n          \"Resp\": 18.6,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 95.2,\n          \"O2Sat\": 97.5,\n          \"Temp\": 37.7,\n          \"SBP\": 124.7,\n          \"MAP\": 83.1,\n          \"DBP\": 62.5,\n          \"Resp\": 20.3,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 4,\n          \"HR\": 96.3,\n          \"O2Sat\": 97.6,\n          \"Temp\": 37.8,\n          \"SBP\": 120.8,\n          \"MAP\": 81.6,\n          \"DBP\": 62.1,\n          \"Resp\": 20.4,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 100.4,\n          \"O2Sat\": 98.3,\n          \"Temp\": 38.0,\n          \"SBP\": 119.5,\n          \"MAP\": 78.0,\n          \"DBP\": 60.7,\n          \"Resp\": 20.1,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 6,\n          \"HR\": 103.9,\n          \"O2Sat\": 98.1,\n          \"Temp\": 38.1,\n          \"SBP\": 115.5,\n          \"MAP\": 77.9,\n          \"DBP\": 59.4,\n          \"Resp\": 21.7,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 7,\n          \"HR\": 103.1,\n          \"O2Sat\": 97.6,\n          \"Temp\": 38.2,\n          \"SBP\": 116.8,\n          \"MAP\": 77.5,\n          \"DBP\": 57.1,\n          \"Resp\": 22.2,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 8,\n          \"HR\": 105.2,\n          \"O2Sat\": 97.8,\n          \"Temp\": 38.3,\n          \"SBP\": 117.6,\n          \"MAP\": 77.6,\n          \"DBP\": 59.0,\n          \"Resp\": 22.6,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 9,\n          \"HR\": 108.5,\n          \"O2Sat\": 97.7,\n          \"Temp\": 38.6,\n          \"SBP\": 114.7,\n          \"MAP\": 75.2,\n          \"DBP\": 54.8,\n          \"Resp\": 23.3,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        },\n        {\n          \"ICULOS\": 10,\n          \"HR\": 112.7,\n          \"O2Sat\": 97.9,\n          \"Temp\": 38.6,\n          \"SBP\": 113.0,\n          \"MAP\": 76.7,\n          \"DBP\": 54.9,\n          \"Resp\": 23.1,\n          \"Age\": 29,\n          \"Gender\": 0,\n          \"HospAdmTime\": -20.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: single_hour",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-new-admit\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 92,\n          \"Age\": 58,\n          \"Gender\": 1\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: sparse_vitals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-sparse-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 88\n        },\n        {\n          \"ICULOS\": 2\n        },\n        {\n          \"ICULOS\": 3,\n          \"HR\": 97,\n          \"Resp\": 21\n        },\n        {\n          \"ICULOS\": 4\n        },\n        {\n          \"ICULOS\": 5,\n          \"HR\": 104,\n          \"Temp\": 38.0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "predict: explicit_nulls",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"demo-nulls-01\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 80,\n          \"SBP\": null,\n          \"Lactate\": null,\n          \"Age\": 45,\n          \"Gender\": 0\n        },\n        {\n          \"ICULOS\": 2,\n          \"HR\": 83,\n          \"SBP\": 118,\n          \"Lactate\": 1.1\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"one prediction per stay\", () => pm.expect(j.predictions.length).to.eql(JSON.parse(pm.request.body.raw).stays.length));",
+                  "pm.test(\"fields present\", () => j.predictions.forEach(p => { pm.expect(p).to.have.all.keys(\"patient_id\",\"prediction_id\",\"risk_tier\",\"input_warnings\",\"hour\",\"hours_scored\",\"probability\",\"above_threshold\",\"new_alert\",\"last_alert_hour\"); }));",
+                  "pm.test(\"probabilities in [0,1]\", () => j.predictions.forEach(p => pm.expect(p.probability).to.be.within(0, 1)));",
+                  "console.table(j.predictions.map(p => ({id: p.patient_id, p: p.probability, tier: p.risk_tier, new_alert: p.new_alert})));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Error cases (expect 422)",
+      "item": [
+        {
+          "name": "422 SepsisLabel in input",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-label\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 90,\n          \"SepsisLabel\": 0\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 unknown field",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-field\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 90,\n          \"Banana\": 3\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 missing ICULOS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-iculos\",\n      \"hours\": [\n        {\n          \"HR\": 90\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 impossible heart rate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-hr\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 900\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 string instead of number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-string\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": \"fast\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 bad patient_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"has spaces!\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 90\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 empty stays",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 empty hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"err-empty\",\n      \"hours\": []\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 duplicate patient_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/predict",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "predict"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stays\": [\n    {\n      \"patient_id\": \"dup\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 80\n        }\n      ]\n    },\n    {\n      \"patient_id\": \"dup\",\n      \"hours\": [\n        {\n          \"ICULOS\": 1,\n          \"HR\": 81\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "422 /score without hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/score",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "score"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient_id\": \"err-nohours\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"error message returned\", () => pm.expect(pm.response.text().length).to.be.above(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "404 unknown route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/nope",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "nope"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"not found\", () => pm.expect([403,404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
