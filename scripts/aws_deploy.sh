@@ -428,7 +428,9 @@ cmd_fetch_data() {
   # The open-data bucket answers anonymous requests, but it refused a signed listing from this account (AccessDenied, pipeline
   # run 4), so the files come down anonymously to a scratch folder and go up with our own credentials, one hospital at a time.
   local stage; stage="$(mktemp -d)"
-  trap 'rm -rf "$stage"' RETURN
+  # A RETURN trap outlives the function that set it, and `stage` is local: under `set -u` the next function to return (here
+  # cmd_power in cmd_retrain) ran it with `stage` unset and died "stage: unbound variable". Clear it when this function ends.
+  trap 'rm -rf "${stage:-}"; trap - RETURN' RETURN
   for set in A B; do
     echo "Copying $source/training_set$set/ to s3://$bucket/raw/physionet/training/training_set$set/"
     aws s3 sync "$source/training_set$set/" "$stage/training_set$set/" --no-sign-request --region us-east-1 --only-show-errors
